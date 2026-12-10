@@ -1,0 +1,84 @@
+{
+  "images": [
+    {
+      "name": "camiseta-frente",
+      "source": "generated_images/exec-4abf24d6-3add-402d-a3bf-33ceb93b87dc.png"
+    },
+    {
+      "name": "camiseta-tres-cuartos",
+      "source": "generated_images/exec-a5337a48-712d-4332-9a2c-abcc80b35fe8.png"
+    },
+    {
+      "name": "camiseta-espalda",
+      "source": "generated_images/exec-4eab6f54-4aa5-4888-82ab-db1e33f6ea3c.png"
+    },
+    {
+      "name": "jeans-frente",
+      "source": "generated_images/exec-d4bc9db7-aa80-44ae-be39-f2aa7122fa3e.png"
+    },
+    {
+      "name": "jeans-tres-cuartos",
+      "source": "generated_images/exec-e9ebbd6d-a5e9-49ce-b566-7eef6a6b3638.png"
+    },
+    {
+      "name": "jeans-espalda",
+      "source": "generated_images/exec-4edc5884-9e70-4213-a8d8-2bd96d01b5b2.png"
+    },
+    {
+      "name": "hoodie-frente",
+      "source": "generated_images/exec-b2a1ce9b-9204-4603-9581-adf8f186d1d9.png"
+    },
+    {
+      "name": "hoodie-tres-cuartos",
+      "source": "generated_images/exec-3746797b-4ed7-4fab-9c9f-11f585e15b2e.png"
+    },
+    {
+      "name": "hoodie-espalda",
+      "source": "generated_images/exec-3a605f29-e055-4f49-b03c-5bb1bc15e469.png"
+    }
+  ],
+  "prompts": [
+    {
+      "name": "camiseta-tres-cuartos",
+      "prompt": "Use case: product-mockup. Reference is a VOLTA brand board. Create ONLY ONE isolated photoreal studio product photograph, not a collage or webpage. Landscape 6:5 canvas. Warm off-white background #F0EFEB, soft diffuse top-left light, subtle soft shadow. Whole garment centered with comfortable 8% margins and consistent eye-level orthographic ecommerce presentation. No person, mannequin visible, hanger, stand, text, labels outside garment, decorative graphics. Match the corresponding garment on the bottom row of reference in color, cut, fabric, stitching and logo placement. This is an alternate angle for a 3-frame product gallery. Black oversized short-sleeve crewneck t-shirt from bottom-left reference. View: front three-quarter rotated about 40 degrees toward viewer's right, showing front and side, invisible mannequin shape but relaxed wide sleeves. Preserve small yellow lightning-V on wearer's left chest. No other print."
+    },
+    {
+      "name": "jeans-tres-cuartos",
+      "prompt": "Use case: product-mockup. Reference is a VOLTA brand board. Create ONLY ONE isolated photoreal studio product photograph, not a collage or webpage. Landscape 6:5 canvas. Warm off-white background #F0EFEB, soft diffuse top-left light, subtle soft shadow. Whole garment centered with comfortable 8% margins and consistent eye-level orthographic ecommerce presentation. No person, mannequin visible, hanger, stand, text, labels outside garment, decorative graphics. Match the corresponding garment on the bottom row of reference in color, cut, fabric, stitching and logo placement. This is an alternate angle for a 3-frame product gallery. Light/medium washed blue loose wide-leg jeans from bottom-middle reference. View: front three-quarter rotated about 40 degrees toward viewer's right, showing front pockets, waistband and side seam. Keep straight loose legs, full length, washed denim and no distress holes. No logos added."
+    },
+    {
+      "name": "hoodie-tres-cuartos",
+      "prompt": "Use case: product-mockup. Reference is a VOLTA brand board. Create ONLY ONE isolated photoreal studio product photograph, not a collage or webpage. Landscape 6:5 canvas. Warm off-white background #F0EFEB, soft diffuse top-left light, subtle soft shadow. Whole garment centered with comfortable 8% margins and consistent eye-level orthographic ecommerce presentation. No person, mannequin visible, hanger, stand, text, labels outside garment, decorative graphics. Match the corresponding garment on the bottom row of reference in color, cut, fabric, stitching and logo placement. This is an alternate angle for a 3-frame product gallery. Electric yellow pullover hoodie from bottom-right reference (not the model's zip jacket). View: front three-quarter rotated about 40 degrees toward viewer's right, showing front and side. Preserve hood, two yellow drawstrings, kangaroo pocket, ribbed hem/cuffs, small black lightning-V on wearer's left chest. No zipper."
+    },
+    {
+      "name": "camiseta",
+      "ref": "generated_images/exec-a5337a48-712d-4332-9a2c-abcc80b35fe8.png",
+      "prompt": "Use case: product-mockup. Edit this single studio product photo into the matching straight REAR view of the exact same garment, rotated 180 degrees around its vertical axis. Keep the identical landscape 6:5 canvas, warm off-white seamless background, lighting, full garment framing, scale, material, cut and color. Invisible mannequin ecommerce photograph, no human, hanger, text, visible support or collage. Show plain black back, same oversized short sleeves, neckline and hem. No rear logo or text."
+    },
+    {
+      "name": "jeans",
+      "ref": "generated_images/exec-e9ebbd6d-a5e9-49ce-b566-7eef6a6b3638.png",
+      "prompt": "Use case: product-mockup. Edit this single studio product photo into the matching straight REAR view of the exact same garment, rotated 180 degrees around its vertical axis. Keep the identical landscape 6:5 canvas, warm off-white seamless background, lighting, full garment framing, scale, material, cut and color. Invisible mannequin ecommerce photograph, no human, hanger, text, visible support or collage. Show conventional two plain rear patch pockets, rear yoke and belt loops, same wide loose legs and blue wash, no added branding or leather label."
+    },
+    {
+      "name": "hoodie",
+      "ref": "generated_images/exec-3746797b-4ed7-4fab-9c9f-11f585e15b2e.png",
+      "prompt": "Use case: product-mockup. Edit this single studio product photo into the matching straight REAR view of the exact same garment, rotated 180 degrees around its vertical axis. Keep the identical landscape 6:5 canvas, warm off-white seamless background, lighting, full garment framing, scale, material, cut and color. Invisible mannequin ecommerce photograph, no human, hanger, text, visible support or collage. Show plain yellow back, hood draped naturally behind neckline, same sleeves and ribbing. No rear logo or text, no front pocket or drawstrings visible through back."
+    },
+    {
+      "name": "camiseta",
+      "ref": "generated_images/exec-a5337a48-712d-4332-9a2c-abcc80b35fe8.png",
+      "prompt": "Use case: product-mockup. Edit this product photograph to a STRAIGHT FRONT VIEW (zero rotation) of the exact same garment. Preserve landscape 6:5 canvas, same warm off-white background, diffuse lighting, centered full garment size and margins, invisible mannequin styling and subtle shadow. Whole garment visible, no cropping. Keep exactly the same color, fabric, cut, stitching and all visible design details. Preserve small lightning V on wearer's left chest, do not enlarge or redesign it.  No collage, people, hanger, text or additional items."
+    },
+    {
+      "name": "jeans",
+      "ref": "generated_images/exec-e9ebbd6d-a5e9-49ce-b566-7eef6a6b3638.png",
+      "prompt": "Use case: product-mockup. Edit this product photograph to a STRAIGHT FRONT VIEW (zero rotation) of the exact same garment. Preserve landscape 6:5 canvas, same warm off-white background, diffuse lighting, centered full garment size and margins, invisible mannequin styling and subtle shadow. Whole garment visible, no cropping. Keep exactly the same color, fabric, cut, stitching and all visible design details. Symmetric frontal light blue wide-leg jeans, front pockets, button and fly, no branding. No collage, people, hanger, text or additional items."
+    },
+    {
+      "name": "hoodie",
+      "ref": "generated_images/exec-3746797b-4ed7-4fab-9c9f-11f585e15b2e.png",
+      "prompt": "Use case: product-mockup. Edit this product photograph to a STRAIGHT FRONT VIEW (zero rotation) of the exact same garment. Preserve landscape 6:5 canvas, same warm off-white background, diffuse lighting, centered full garment size and margins, invisible mannequin styling and subtle shadow. Whole garment visible, no cropping. Keep exactly the same color, fabric, cut, stitching and all visible design details. Preserve small lightning V on wearer's left chest, do not enlarge or redesign it. Yellow pullover, hood, two drawstrings, kangaroo pocket, no zipper. No collage, people, hanger, text or additional items."
+    }
+  ]
+}

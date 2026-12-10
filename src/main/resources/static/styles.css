@@ -58,11 +58,6 @@ h1 { margin: 0 0 var(--s4); font-family: var(--display); font-size: clamp(44px, 
 .section-heading p { max-width: 38ch; margin: 0; color: var(--muted); font-size: 14px; text-align: right; }
 .products { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s5); }
 .product { display: flex; flex-direction: column; background: var(--white); border: 1px solid var(--line); }
-.products .crop { aspect-ratio: 300 / 250; }
-.products .crop img { width: 512%; top: -280%; }
-.tee img { left: -15.6667%; }
-.jeans img { left: -125%; }
-.hoodie img { left: -228%; }
 .product-body { display: flex; flex: 1; flex-direction: column; gap: var(--s1); padding: var(--s4) var(--s4) var(--s5); }
 .product h3 { margin: 0; font-size: 20px; line-height: 1.2; }
 .product-cut { margin: 0 0 var(--s2); color: var(--muted); font-size: 15px; }

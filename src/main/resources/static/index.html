@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="es">
 <head>
   <meta charset="utf-8">
@@ -8,6 +8,8 @@
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
   <script src="/app.js" defer></script>
+  <link rel="stylesheet" href="/product-gallery.css">
+  <script src="/product-gallery.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -37,11 +39,22 @@
     <section class="collection" id="coleccion" aria-labelledby="coleccion-title">
       <div class="section-heading">
         <h2 id="coleccion-title">Elige tu energía</h2>
-        <p>Precios, colores y tallas con existencia, tomados del catálogo de la tienda.</p>
+        <p>Tres esenciales. Tu forma de llevarlos.<span class="gallery-instruction"><span class="gallery-instruction__mouse">Pasa el cursor sobre una prenda para ver sus ángulos.</span><span class="gallery-instruction__touch">Toca los indicadores para ver cada ángulo.</span></span></p>
       </div>
       <div class="products">
         <article class="product" data-producto="Camiseta Oversize">
-          <div class="crop tee"><img src="/assets/referencia-original.png" alt="Camiseta negra oversize con el símbolo amarillo de Volta"></div>
+          <div class="product-gallery" data-product-gallery="Camiseta Oversize" role="group" aria-label="Vistas de Camiseta Oversize">
+            <div class="product-gallery__stage">
+              <div class="product-gallery__frame is-active" data-frame aria-hidden="false"><img src="/assets/products/camiseta-frente.jpg" alt="Camiseta negra oversize de Volta, vista frente" width="1374" height="1145" decoding="async" loading="lazy"></div>
+              <div class="product-gallery__frame" data-frame aria-hidden="true"><img data-src="/assets/products/camiseta-tres-cuartos.jpg" alt="Camiseta negra oversize de Volta, vista tres cuartos" width="1374" height="1145" decoding="async"></div>
+              <div class="product-gallery__frame" data-frame aria-hidden="true"><img data-src="/assets/products/camiseta-espalda.jpg" alt="Camiseta negra oversize de Volta, vista espalda" width="1374" height="1145" decoding="async"></div>
+
+              <button class="product-gallery__play" type="button" data-gallery-play aria-pressed="false" aria-label="Reproducir vistas de Camiseta Oversize"><svg class="play" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 17 10 5 17Z"/></svg><svg class="pause" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3h4v14H4zM12 3h4v14h-4z"/></svg></button>
+            </div>
+            <div class="product-gallery__toolbar"><p class="product-gallery__status" data-gallery-status>01 / 03 · Frente</p><div class="product-gallery__controls" role="group" aria-label="Elegir ángulo"><button type="button" data-view="0" aria-pressed="true" aria-label="Ver frente de Camiseta Oversize"></button>
+              <button type="button" data-view="1" aria-pressed="false" aria-label="Ver tres cuartos de Camiseta Oversize"></button>
+              <button type="button" data-view="2" aria-pressed="false" aria-label="Ver espalda de Camiseta Oversize"></button></div></div>
+          </div>
           <div class="product-body">
             <h3>Camiseta Oversize</h3>
             <p class="product-cut">Silueta amplia con el símbolo eléctrico de Volta.</p>
@@ -52,7 +65,18 @@
           </div>
         </article>
         <article class="product" data-producto="Jeans Holgados">
-          <div class="crop jeans"><img src="/assets/referencia-original.png" alt="Jeans azules de corte holgado"></div>
+          <div class="product-gallery" data-product-gallery="Jeans Holgados" role="group" aria-label="Vistas de Jeans Holgados">
+            <div class="product-gallery__stage">
+              <div class="product-gallery__frame is-active" data-frame aria-hidden="false"><img src="/assets/products/jeans-frente.jpg" alt="Jeans azules holgados, vista frente" width="1374" height="1145" decoding="async" loading="lazy"></div>
+              <div class="product-gallery__frame" data-frame aria-hidden="true"><img data-src="/assets/products/jeans-tres-cuartos.jpg" alt="Jeans azules holgados, vista tres cuartos" width="1374" height="1145" decoding="async"></div>
+              <div class="product-gallery__frame" data-frame aria-hidden="true"><img data-src="/assets/products/jeans-espalda.jpg" alt="Jeans azules holgados, vista espalda" width="1374" height="1145" decoding="async"></div>
+
+              <button class="product-gallery__play" type="button" data-gallery-play aria-pressed="false" aria-label="Reproducir vistas de Jeans Holgados"><svg class="play" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 17 10 5 17Z"/></svg><svg class="pause" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3h4v14H4zM12 3h4v14h-4z"/></svg></button>
+            </div>
+            <div class="product-gallery__toolbar"><p class="product-gallery__status" data-gallery-status>01 / 03 · Frente</p><div class="product-gallery__controls" role="group" aria-label="Elegir ángulo"><button type="button" data-view="0" aria-pressed="true" aria-label="Ver frente de Jeans Holgados"></button>
+              <button type="button" data-view="1" aria-pressed="false" aria-label="Ver tres cuartos de Jeans Holgados"></button>
+              <button type="button" data-view="2" aria-pressed="false" aria-label="Ver espalda de Jeans Holgados"></button></div></div>
+          </div>
           <div class="product-body">
             <h3>Jeans Holgados</h3>
             <p class="product-cut">Denim de corte amplio para el día a día.</p>
@@ -63,7 +87,18 @@
           </div>
         </article>
         <article class="product" data-producto="Hoodie Clásico">
-          <div class="crop hoodie"><img src="/assets/referencia-original.png" alt="Hoodie amarillo con capucha y la V de Volta"></div>
+          <div class="product-gallery" data-product-gallery="Hoodie Clásico" role="group" aria-label="Vistas de Hoodie Clásico">
+            <div class="product-gallery__stage">
+              <div class="product-gallery__frame is-active" data-frame aria-hidden="false"><img src="/assets/products/hoodie-frente.jpg" alt="Hoodie amarillo de Volta, vista frente" width="1374" height="1145" decoding="async" loading="lazy"></div>
+              <div class="product-gallery__frame" data-frame aria-hidden="true"><img data-src="/assets/products/hoodie-tres-cuartos.jpg" alt="Hoodie amarillo de Volta, vista tres cuartos" width="1374" height="1145" decoding="async"></div>
+              <div class="product-gallery__frame" data-frame aria-hidden="true"><img data-src="/assets/products/hoodie-espalda.jpg" alt="Hoodie amarillo de Volta, vista espalda" width="1374" height="1145" decoding="async"></div>
+
+              <button class="product-gallery__play" type="button" data-gallery-play aria-pressed="false" aria-label="Reproducir vistas de Hoodie Clásico"><svg class="play" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 17 10 5 17Z"/></svg><svg class="pause" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3h4v14H4zM12 3h4v14h-4z"/></svg></button>
+            </div>
+            <div class="product-gallery__toolbar"><p class="product-gallery__status" data-gallery-status>01 / 03 · Frente</p><div class="product-gallery__controls" role="group" aria-label="Elegir ángulo"><button type="button" data-view="0" aria-pressed="true" aria-label="Ver frente de Hoodie Clásico"></button>
+              <button type="button" data-view="1" aria-pressed="false" aria-label="Ver tres cuartos de Hoodie Clásico"></button>
+              <button type="button" data-view="2" aria-pressed="false" aria-label="Ver espalda de Hoodie Clásico"></button></div></div>
+          </div>
           <div class="product-body">
             <h3>Hoodie Clásico</h3>
             <p class="product-cut">Con capucha y la V de Volta al frente.</p>
@@ -88,11 +123,11 @@
     <section class="help" id="ayuda" aria-labelledby="ayuda-title">
       <div class="help-copy">
         <h2 id="ayuda-title">¿Necesitas ayuda?</h2>
-        <p>Volt, nuestro asistente virtual, revisa el catálogo real antes de responderte. Puede ayudarte con tres cosas:</p>
+        <p>Te ayudamos con tallas, pedidos y devoluciones. Escríbele a Volt, nuestro asistente.</p>
       </div>
       <ul class="help-options">
-        <li><button type="button" data-ask="Quiero consultar si tienen mi talla"><strong>Consultar tallas</strong><span>Revisa existencias por modelo, color y talla.</span></button></li>
-        <li><button type="button" data-ask="Quiero saber dónde va mi pedido"><strong>Seguir tu pedido</strong><span>Con tu número de pedido, por ejemplo PED-441.</span></button></li>
+        <li><button type="button" data-ask="Quiero consultar si tienen mi talla"><strong>Consultar tallas</strong><span>Por modelo, color y talla.</span></button></li>
+        <li><button type="button" data-ask="Quiero saber dónde va mi pedido"><strong>Seguir tu pedido</strong><span>Ten a la mano tu número de pedido.</span></button></li>
         <li><button type="button" data-ask="Quiero hacer una devolución"><strong>Revisar una devolución</strong><span>Pedidos entregados, dentro de 30 días.</span></button></li>
       </ul>
     </section>
