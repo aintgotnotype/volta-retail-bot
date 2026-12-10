@@ -51,7 +51,7 @@ public class ChatConfig {
     @Bean
     Advisor ragAdvisor(VectorStore vectorStore, ResourceLoader resourceLoader,
             @Value("${retailbot.rag.top-k:3}") int topK,
-            @Value("${retailbot.rag.umbral:0.5}") double umbral) {
+            @Value("${retailbot.rag.umbral:0.45}") double umbral) {
         PromptTemplate plantilla = new PromptTemplate(resourceLoader.getResource("classpath:prompts/rag-contexto.st"));
         return QuestionAnswerAdvisor.builder(vectorStore)
                 .searchRequest(SearchRequest.builder().topK(topK).similarityThreshold(umbral).build())

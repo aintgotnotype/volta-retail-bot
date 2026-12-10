@@ -6,6 +6,7 @@ RetailBot es el asistente de Volta, una tienda de ropa urbana. Revisa el stock d
 
 - Java 25
 - La API key de OpenAI
+- Docker Desktop abierto (para PostgreSQL con pgvector, ver «RAG con PGVector»)
 
 1. Copia `.env.example` como `.env` y agrega tu clave con el nombre `OPENAI_API_KEY`.
 2. Desde la carpeta del proyecto, inicia Spring Boot:
@@ -79,6 +80,37 @@ ChatController ──► RetailBotService ──► IntentClassifier
                          └─ ChatClient + memoria ──► tokens SSE
 ```
 
+## RAG con PGVector (bonus)
+
+Para preguntas generales (envíos, pagos, tienda, horarios, política de devoluciones, tallas, cuidado, factura, contacto) Volt consulta una base de conocimiento:
+
+1. `data/faq.json` tiene 18 preguntas y respuestas de Volta. **Son datos de ejemplo**: Volta es una tienda ficticia.
+2. Al arrancar, `FaqLoader` convierte cada entrada en un *embedding* (un vector de 1536 números que representa su significado, calculado con `text-embedding-3-small` de OpenAI) y lo guarda en PostgreSQL con la extensión **pgvector** (tabla `vector_store`). Cada entrada tiene un id fijo, así que reiniciar no duplica filas.
+3. Cuando el clasificador manda un mensaje al flujo `INFO`, `QuestionAnswerAdvisor` calcula el embedding de la pregunta, busca en pgvector los 3 fragmentos más parecidos (similitud coseno ≥ 0.45; medido: las preguntas relacionadas puntúan 0.49 o más y las ajenas, como «¿venden tenis?», no pasan de 0.39) y los agrega al mensaje con la plantilla `prompts/rag-contexto.st`.
+4. El modelo responde solo con esos fragmentos y cita «según la base de conocimiento de Volta». Si no hay nada parecido, dice que no tiene el dato.
+
+Stock, rastreo y devoluciones **no** usan el RAG: siguen leyendo los JSON y las reglas siguen en Java. La memoria de la conversación guarda el mensaje original del cliente, no el aumentado con el FAQ (el advisor de memoria corre antes que el del RAG).
+
+```text
+cliente: "¿hacen envíos a Mazatlán?"  ──► clasificación: INFO
+        ▼
+InfoFlow ──► ChatClient + QuestionAnswerAdvisor ──► embedding de la pregunta
+                                                  ▼
+                                   PostgreSQL + pgvector ──► top 3 del FAQ
+        ▼
+respuesta que cita la base de conocimiento ──► tokens SSE
+```
+
+**Arranque:** abre Docker Desktop antes de `.\mvnw.cmd spring-boot:run`. Spring Boot levanta solo el contenedor `pgvector/pgvector:pg17` definido en `compose.yaml`. Si Docker no está abierto, la app falla al arrancar con un error de Docker Compose: ábrelo y vuelve a correrla.
+
+**Comprobar que el FAQ está indexado:**
+
+```powershell
+docker compose exec pgvector psql -U volta -d volta -c "select count(*) from vector_store;"
+```
+
+Debe devolver `18`. En el log de arranque aparece `RAG: 18 entradas del FAQ indexadas`.
+
 ## Organización por rubro
 
 | Rubro | Componentes del proyecto |
@@ -88,6 +120,7 @@ ChatController ──► RetailBotService ──► IntentClassifier
 | R3 · Reglas de negocio | `src/main/java/com/example/endpoint/service/StockService.java`, `src/main/java/com/example/endpoint/service/DevolucionService.java`, `src/main/java/com/example/endpoint/repository/`, `src/main/java/com/example/endpoint/state/`, `src/main/resources/data/*.json` |
 | R4 · Respuesta en streaming | `src/main/java/com/example/endpoint/controller/ChatController.java`, `src/main/java/com/example/endpoint/controller/CatalogoController.java`, `src/main/java/com/example/endpoint/service/RetailBotService.java`, `src/main/resources/static/app.js` y el panel flotante de chat |
 | R5 · Pruebas y documentación | `src/test/java/`, este `README.md` |
+| Bonus · RAG con PGVector | `compose.yaml`, `src/main/resources/data/faq.json`, `src/main/java/com/example/endpoint/rag/FaqLoader.java`, `ChatConfig.ragAdvisor`, `src/main/resources/prompts/rag-contexto.st` |
 
 ## Pruebas
 
