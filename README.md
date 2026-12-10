@@ -19,7 +19,7 @@ RetailBot es el asistente de Volta, una tienda de ropa urbana. Revisa el stock d
 
 Las tarjetas de producto toman precio, colores y tallas con existencia de `GET /api/catalogo`. Ese endpoint resume `catalogo.json`, así que la portada y el bot muestran los mismos datos.
 
-Cada prenda tiene una galería con tres vistas (frente, tres cuartos y espalda). Al pasar el cursor avanza sola; en pantallas táctiles se usan los indicadores. Las fotos de `static/assets/products/` son imágenes de concepto generadas con IA: los detalles que no aparecían en la referencia original, como la espalda, son propuestas y no prendas reales. Los prompts usados están en `docs/volta-productos/prompts-generacion.json`.
+Cada prenda tiene una galería con tres vistas (frente, tres cuartos y espalda). Al pasar el cursor avanza sola; en pantallas táctiles se usan los indicadores. Las fotos de `static/assets/products/` son imágenes de concepto, no fotografías de prendas reales.
 
 La página muestra un saludo local al cargar. La primera llamada al modelo ocurre cuando el cliente envía un mensaje.
 
