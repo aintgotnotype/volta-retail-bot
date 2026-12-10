@@ -1,0 +1,20 @@
+[
+  { "id": "faq-01", "tema": "envíos", "pregunta": "¿Hacen envíos a todo México?", "respuesta": "Sí, enviamos a todo México por paquetería. Llega en 3 a 6 días hábiles." },
+  { "id": "faq-02", "tema": "envíos", "pregunta": "¿Cuánto cuesta el envío?", "respuesta": "$99 MXN. Es gratis en compras desde $999 MXN." },
+  { "id": "faq-03", "tema": "envíos", "pregunta": "¿Cómo rastreo mi pedido?", "respuesta": "Con tu número de pedido (por ejemplo PED-441), aquí en el chat con Volt." },
+  { "id": "faq-04", "tema": "pagos", "pregunta": "¿Qué formas de pago aceptan?", "respuesta": "Tarjeta de débito o crédito, PayPal, transferencia y pago en efectivo en OXXO." },
+  { "id": "faq-05", "tema": "pagos", "pregunta": "¿Tienen meses sin intereses?", "respuesta": "Sí, 3 meses sin intereses en compras desde $1,500 MXN con tarjetas de crédito participantes." },
+  { "id": "faq-06", "tema": "tienda", "pregunta": "¿Tienen tienda física?", "respuesta": "Sí, tenemos tienda física en Culiacán, Sinaloa, además de la tienda en línea." },
+  { "id": "faq-07", "tema": "tienda", "pregunta": "¿Cuál es el horario de la tienda?", "respuesta": "Lunes a sábado de 11:00 a 20:00 y domingo de 12:00 a 18:00." },
+  { "id": "faq-08", "tema": "tienda", "pregunta": "¿Puedo recoger mi pedido en tienda?", "respuesta": "Sí, sin costo. Tu pedido está listo en 24 horas; muestra tu número de pedido al recogerlo." },
+  { "id": "faq-09", "tema": "devoluciones", "pregunta": "¿Cuál es la política de devoluciones?", "respuesta": "Puedes devolver dentro de los 30 días posteriores a la entrega, con la prenda sin uso y con etiquetas. Después de registrar la devolución tienes 5 días para enviar el paquete." },
+  { "id": "faq-10", "tema": "devoluciones", "pregunta": "¿Puedo cambiar de talla?", "respuesta": "Sí: registra la devolución y haz un pedido nuevo con la talla que quieres. En la tienda física el cambio es directo si hay existencia." },
+  { "id": "faq-11", "tema": "devoluciones", "pregunta": "¿Cuándo me regresan mi dinero?", "respuesta": "El reembolso se hace al mismo método de pago, de 5 a 10 días hábiles después de que recibimos el paquete." },
+  { "id": "faq-12", "tema": "devoluciones", "pregunta": "¿El envío de la devolución tiene costo?", "respuesta": "No, te mandamos la guía de envío gratis por correo junto con tu folio." },
+  { "id": "faq-13", "tema": "tallas", "pregunta": "¿Cómo elijo mi talla?", "respuesta": "Nuestras prendas son de corte amplio (oversize). Si prefieres un ajuste regular, pide una talla menos de la que usas normalmente." },
+  { "id": "faq-14", "tema": "cuidado", "pregunta": "¿Cómo lavo mis prendas?", "respuesta": "Lava en frío y al revés, sin cloro, y no uses secadora en las prendas con estampado." },
+  { "id": "faq-15", "tema": "inventario", "pregunta": "¿Cuándo llegan las tallas agotadas?", "respuesta": "Reponemos inventario cada 2 a 4 semanas. Pregúntale a Volt por el modelo que te interesa para ver lo disponible hoy." },
+  { "id": "faq-16", "tema": "pedidos", "pregunta": "¿Pueden apartarme una prenda?", "respuesta": "Por ahora no apartamos prendas; la existencia se confirma al momento de la compra." },
+  { "id": "faq-17", "tema": "facturación", "pregunta": "¿Puedo pedir factura?", "respuesta": "Sí, desde el enlace de tu correo de confirmación, dentro del mismo mes de tu compra." },
+  { "id": "faq-18", "tema": "contacto", "pregunta": "¿Cómo hablo con una persona?", "respuesta": "Escríbenos a hola@volta.example; respondemos en menos de 24 horas hábiles." }
+]
