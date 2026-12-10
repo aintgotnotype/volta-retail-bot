@@ -4,7 +4,7 @@
   { "id": "faq-03", "tema": "envíos", "pregunta": "¿Cómo rastreo mi pedido?", "respuesta": "Con tu número de pedido (por ejemplo PED-441), aquí en el chat con Volt." },
   { "id": "faq-04", "tema": "pagos", "pregunta": "¿Qué formas de pago aceptan?", "respuesta": "Tarjeta de débito o crédito, PayPal, transferencia y pago en efectivo en OXXO." },
   { "id": "faq-05", "tema": "pagos", "pregunta": "¿Tienen meses sin intereses?", "respuesta": "Sí, 3 meses sin intereses en compras desde $1,500 MXN con tarjetas de crédito participantes." },
-  { "id": "faq-06", "tema": "tienda", "pregunta": "¿Tienen tienda física?", "respuesta": "Sí, tenemos tienda física en Culiacán, Sinaloa, además de la tienda en línea." },
+  { "id": "faq-06", "tema": "tienda", "pregunta": "¿Dónde está su tienda física? ¿Dónde están ubicados y cuál es la dirección de la sucursal?", "respuesta": "Sí, tenemos tienda física en Av. del Rayo 1536, Local 4, Col. Distrito Voltaje, Culiacán, Sinaloa, además de la tienda en línea." },
   { "id": "faq-07", "tema": "tienda", "pregunta": "¿Cuál es el horario de la tienda?", "respuesta": "Lunes a sábado de 11:00 a 20:00 y domingo de 12:00 a 18:00." },
   { "id": "faq-08", "tema": "tienda", "pregunta": "¿Puedo recoger mi pedido en tienda?", "respuesta": "Sí, sin costo. Tu pedido está listo en 24 horas; muestra tu número de pedido al recogerlo." },
   { "id": "faq-09", "tema": "devoluciones", "pregunta": "¿Cuál es la política de devoluciones?", "respuesta": "Puedes devolver dentro de los 30 días posteriores a la entrega, con la prenda sin uso y con etiquetas. Después de registrar la devolución tienes 5 días para enviar el paquete." },

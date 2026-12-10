@@ -85,6 +85,21 @@ h1 { margin: 0 0 var(--s4); font-family: var(--display); font-size: clamp(44px, 
 .help-options strong { font-size: 17px; }
 .help-options span { color: var(--muted); font-size: 15px; }
 
+/* Tienda física */
+.store { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: var(--s6); align-items: center; padding: var(--s7) max(var(--gutter), calc((100% - 1280px) / 2 + var(--gutter))); background: var(--white); border-top: 1px solid var(--line); }
+.store h2 { margin: 0; font-family: var(--display); font-size: clamp(28px, 3.2vw, 40px); font-style: italic; letter-spacing: -.02em; line-height: 1.05; text-transform: uppercase; }
+.store-name { margin: var(--s3) 0 var(--s1); font-size: 18px; font-weight: 700; }
+.store address { font-style: normal; }
+.store h3 { margin: var(--s5) 0 var(--s1); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; }
+.store-hours { margin: 0; }
+.store-hours div { display: flex; justify-content: space-between; gap: var(--s4); padding: var(--s2) 0; border-bottom: 1px solid var(--line); }
+.store-hours dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+.store-note { margin: var(--s4) 0 0; color: var(--muted); font-size: 15px; }
+.store-map { margin: 0; }
+.store-map svg { display: block; width: 100%; height: auto; font-family: var(--text); }
+.store-map .map-label { fill: var(--muted); font-size: 15px; }
+.store-map figcaption { margin-top: var(--s2); color: var(--muted); font-size: 13px; }
+
 /* Footer */
 .footer { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: var(--s6); padding: var(--s7) var(--gutter); background: var(--white); border-top: 1px solid var(--line); }
 .footer-brand p { margin: var(--s3) 0 0; font-weight: 700; }
@@ -128,13 +143,14 @@ h1 { margin: 0 0 var(--s4); font-family: var(--display); font-size: clamp(44px, 
   .hero-copy { padding: var(--s7) var(--gutter); }
   .hero-photo { min-height: 0; }
   .products { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s4); }
-  .help { grid-template-columns: 1fr; }
+  .help, .store { grid-template-columns: 1fr; }
   .footer { grid-template-columns: 1fr 1fr; }
   .footer-brand { grid-column: 1 / -1; }
   .values { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 700px) {
+  .store-map .map-label { font-size: 24px; }
   .logo { width: 128px; }
   .menu-toggle { display: inline-flex; align-items: center; justify-content: center; }
   .main-nav { display: none; position: absolute; z-index: 20; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; padding: var(--s2) var(--gutter) var(--s4); background: var(--white); border-bottom: 2px solid var(--black); }

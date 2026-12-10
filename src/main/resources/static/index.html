@@ -23,6 +23,7 @@
       <a href="#coleccion">Colección</a>
       <a href="/sobre.html">Sobre Volta</a>
       <a href="#ayuda">Ayuda</a>
+      <a href="#tienda">Tienda</a>
     </nav>
   </header>
 
@@ -131,6 +132,40 @@
         <li><button type="button" data-ask="Quiero hacer una devolución"><strong>Revisar una devolución</strong><span>Pedidos entregados, dentro de 30 días.</span></button></li>
       </ul>
     </section>
+    <section class="store" id="tienda" aria-labelledby="tienda-title">
+      <div class="store-copy">
+        <h2 id="tienda-title">Encuéntranos</h2>
+        <p class="store-name">Tienda Volta · Culiacán</p>
+        <address>Av. del Rayo 1536, Local 4<br>Col. Distrito Voltaje, Culiacán, Sinaloa</address>
+        <h3 id="horario-title">Horario</h3>
+        <dl class="store-hours" aria-labelledby="horario-title">
+          <div><dt>Lunes a sábado</dt><dd>11:00 a 20:00</dd></div>
+          <div><dt>Domingo</dt><dd>12:00 a 18:00</dd></div>
+        </dl>
+        <p class="store-note">Recoge tu pedido sin costo y cambia tu talla directo en tienda, si hay existencia.</p>
+      </div>
+      <figure class="store-map">
+        <svg viewBox="0 0 640 310" role="img" aria-labelledby="mapa-title">
+          <title id="mapa-title">Mapa ilustrado: la tienda Volta está en Av. del Rayo, esquina con Calle Corriente</title>
+          <rect width="640" height="310" fill="#e6e5de"/>
+          <rect x="30" y="212" width="130" height="70" fill="#dad9d0"/>
+          <path d="M-20 34C120-4 220 72 360 38S560 10 660 46" fill="none" stroke="#d5d7d4" stroke-width="30"/>
+          <g fill="none" stroke="#fff" stroke-width="10">
+            <path d="M-10 96H650M-10 292H650M180-10V320M520-10V320M350 96V320"/>
+          </g>
+          <path d="M-10 186H650" fill="none" stroke="#fff" stroke-width="24"/>
+          <g class="map-label">
+            <text x="28" y="172">Av. del Rayo</text>
+            <text x="364" y="258">Calle Corriente</text>
+          </g>
+          <g transform="translate(350 182)">
+            <path d="M0 0C-8-16-27-26-27-47a27 27 0 0 1 54 0C27-26 8-16 0 0Z" fill="#ffe000" stroke="#111" stroke-width="2.5"/>
+            <path transform="translate(-17 -64) scale(.28)" fill="#111" d="M14 23 53 17 45 57 81 13 112 4 37 112 40 48 25 57 29 30Z"/>
+          </g>
+        </svg>
+        <figcaption>Mapa ilustrativo</figcaption>
+      </figure>
+    </section>
   </main>
 
   <footer class="footer">
@@ -140,7 +175,7 @@
     </div>
     <nav class="footer-group" aria-labelledby="footer-explorar"><h2 id="footer-explorar">Explorar</h2><a href="#coleccion">Colección</a></nav>
     <nav class="footer-group" aria-labelledby="footer-ayuda"><h2 id="footer-ayuda">Ayuda</h2><a href="#ayuda">Hablar con Volt</a><p>Devoluciones dentro de 30 días tras la entrega.</p></nav>
-    <nav class="footer-group" aria-labelledby="footer-volta"><h2 id="footer-volta">Volta</h2><a href="/sobre.html">Sobre Volta</a></nav>
+    <nav class="footer-group" aria-labelledby="footer-volta"><h2 id="footer-volta">Volta</h2><a href="/sobre.html">Sobre Volta</a><a href="#tienda">Tienda en Culiacán</a></nav>
   </footer>
 
   <button id="chat-launcher" class="chat-launcher" type="button" aria-controls="chat-dialog" aria-expanded="false">
