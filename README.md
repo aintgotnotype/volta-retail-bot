@@ -101,7 +101,7 @@ InfoFlow ──► ChatClient + QuestionAnswerAdvisor ──► embedding de la 
 respuesta que cita la base de conocimiento ──► tokens SSE
 ```
 
-**Arranque:** abre Docker Desktop antes de `.\mvnw.cmd spring-boot:run`. Spring Boot levanta solo el contenedor `pgvector/pgvector:pg17` definido en `compose.yaml`. Si Docker no está abierto, la app falla al arrancar con un error de Docker Compose: ábrelo y vuelve a correrla.
+**Arranque:** abre Docker Desktop antes de `.\mvnw.cmd spring-boot:run`. Spring Boot levanta solo el contenedor `pgvector/pgvector:pg17` definido en `compose.yaml` (en Docker Desktop aparece como el grupo «volta», con el contenedor `volta-pgvector-1`). Si Docker no está abierto, la app falla al arrancar con un error de Docker Compose: ábrelo y vuelve a correrla.
 
 **Comprobar que el FAQ está indexado:**
 
