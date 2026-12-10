@@ -26,6 +26,9 @@ import com.example.endpoint.state.ConversationStateStore;
 import com.example.endpoint.state.Pendiente;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.nio.file.Path;
+import java.util.List;
+import java.util.Map;
+import org.springframework.ai.chat.client.advisor.api.Advisor;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -39,11 +42,13 @@ class RetailBotServiceTest {
     private Extractor extractor;
     private ConversationStateStore estados;
     private RetailBotService service;
+    private Advisor ragAdvisor;
 
     @BeforeEach
     void setUp() {
         ObjectMapper mapper = new ObjectMapper().findAndRegisterModules();
         classifier = mock(IntentClassifier.class);
+        ragAdvisor = mock(Advisor.class);
         extractor = mock(Extractor.class);
         estados = new ConversationStateStore();
         CatalogoRepository catalogo = new CatalogoRepository(mapper);
@@ -54,8 +59,16 @@ class RetailBotServiceTest {
         DevolucionFlow devolucion = new DevolucionFlow(extractor,
                 new DevolucionService(pedidos, devoluciones), estados);
         service = new RetailBotService(classifier, estados, stock, rastreo, devolucion,
-                new InfoFlow(catalogo), new CharlaFlow(), new CierreFlow(), null, null, null);
+                new InfoFlow(catalogo), new CharlaFlow(), new CierreFlow(), null, null, null, ragAdvisor);
     }
+    @Test
+    void soloInfoUsaRag() {
+        assertEquals(List.of(ragAdvisor), service.advisorsExtra(new Respuesta("info", Map.of(), null, false)));
+        for (String flujo : List.of("stock", "devolucion", "rastreo", "charla", "cierre")) {
+            assertEquals(List.of(), service.advisorsExtra(new Respuesta(flujo, Map.of(), null, false)), flujo);
+        }
+    }
+
 
     @Test
     void infoIncluyeCatalogoConStock() {

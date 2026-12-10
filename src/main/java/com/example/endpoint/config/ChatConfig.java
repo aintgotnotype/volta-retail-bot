@@ -6,6 +6,11 @@ import org.springframework.ai.chat.client.advisor.MessageChatMemoryAdvisor;
 import org.springframework.ai.chat.memory.ChatMemory;
 import org.springframework.ai.chat.memory.MessageWindowChatMemory;
 import org.springframework.ai.openai.OpenAiChatOptions;
+import org.springframework.ai.chat.client.advisor.api.Advisor;
+import org.springframework.ai.chat.client.advisor.vectorstore.QuestionAnswerAdvisor;
+import org.springframework.ai.chat.prompt.PromptTemplate;
+import org.springframework.ai.vectorstore.SearchRequest;
+import org.springframework.ai.vectorstore.VectorStore;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.io.ResourceLoader;
@@ -39,6 +44,18 @@ public class ChatConfig {
         return builder
                 .defaultSystem(resourceLoader.getResource("classpath:prompts/system.st"))
                 .defaultAdvisors(MessageChatMemoryAdvisor.builder(chatMemory).build())
+                .build();
+    }
+
+    // RAG: busca en pgvector los fragmentos del FAQ más parecidos a la pregunta. Solo se usa en el flujo INFO.
+    @Bean
+    Advisor ragAdvisor(VectorStore vectorStore, ResourceLoader resourceLoader,
+            @Value("${retailbot.rag.top-k:3}") int topK,
+            @Value("${retailbot.rag.umbral:0.5}") double umbral) {
+        PromptTemplate plantilla = new PromptTemplate(resourceLoader.getResource("classpath:prompts/rag-contexto.st"));
+        return QuestionAnswerAdvisor.builder(vectorStore)
+                .searchRequest(SearchRequest.builder().topK(topK).similarityThreshold(umbral).build())
+                .promptTemplate(plantilla)
                 .build();
     }
 

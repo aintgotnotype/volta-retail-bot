@@ -28,6 +28,14 @@ class PromptsTest {
     }
 
     @Test
+    void ragContextoTieneLosPlaceholdersDelAdvisor() throws IOException {
+        var recurso = new DefaultResourceLoader().getResource("classpath:prompts/rag-contexto.st");
+        assertTrue(recurso.exists());
+        String texto = recurso.getContentAsString(java.nio.charset.StandardCharsets.UTF_8);
+        assertTrue(texto.contains("{question_answer_context}") && texto.contains("{query}"));
+    }
+
+    @Test
     void sinPromptsEnJava() throws IOException {
         Pattern literalDePrompt = Pattern.compile("\\.(?:system|user)\\(\".{31,}?\"\\)", Pattern.DOTALL);
         try (var fuentes = Files.walk(Path.of("src/main/java"))) {

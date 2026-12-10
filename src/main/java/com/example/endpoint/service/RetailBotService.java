@@ -12,9 +12,11 @@ import com.example.endpoint.service.flow.StockFlow;
 import com.example.endpoint.state.ConversationStateStore;
 import com.example.endpoint.state.Pendiente;
 import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.chat.client.advisor.api.Advisor;
 import org.springframework.ai.chat.memory.ChatMemory;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
+import java.util.List;
 import java.util.Map;
 import reactor.core.publisher.Flux;
 
@@ -34,6 +36,7 @@ public class RetailBotService {
     private final ChatClient chatClient;
     private final Prompts prompts;
     private final ChatMemory chatMemory;
+    private final Advisor ragAdvisor;
 
     public RetailBotService(
             IntentClassifier classifier,
@@ -46,7 +49,8 @@ public class RetailBotService {
             CierreFlow cierre,
             @Qualifier("chatClient") ChatClient chatClient,
             Prompts prompts,
-            ChatMemory chatMemory) {
+            ChatMemory chatMemory,
+            @Qualifier("ragAdvisor") Advisor ragAdvisor) {
         this.classifier = classifier;
         this.estados = estados;
         this.stock = stock;
@@ -58,6 +62,7 @@ public class RetailBotService {
         this.chatClient = chatClient;
         this.prompts = prompts;
         this.chatMemory = chatMemory;
+        this.ragAdvisor = ragAdvisor;
     }
 
     public Respuesta preparar(String conversationId, String mensaje) {
@@ -105,6 +110,11 @@ public class RetailBotService {
         };
     }
 
+    // El RAG (FAQ en pgvector) solo entra en preguntas generales; stock, rastreo y devoluciones usan los JSON.
+    List<Advisor> advisorsExtra(Respuesta respuesta) {
+        return "info".equals(respuesta.prompt()) ? List.of(ragAdvisor) : List.of();
+    }
+
     public Flux<String> stream(String conversationId, Respuesta respuesta) {
         log.info("[{}] flujo={} caso={} datos={}", conversationId, respuesta.prompt(),
                 respuesta.vars().getOrDefault("tipo", "-"),
@@ -118,6 +128,7 @@ public class RetailBotService {
                 .system(instrucciones)
                 .user(mensajeCliente)
                 .advisors(advisors -> advisors.param(ChatMemory.CONVERSATION_ID, conversationId))
+                .advisors(advisorsExtra(respuesta))
                 .stream()
                 .content()
                 .doFinally(signal -> {
