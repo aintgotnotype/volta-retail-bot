@@ -36,6 +36,14 @@ class PromptsTest {
     }
 
     @Test
+    void ragContextoNoTapaElCatalogo() throws IOException {
+        String texto = new DefaultResourceLoader().getResource("classpath:prompts/rag-contexto.st")
+                .getContentAsString(java.nio.charset.StandardCharsets.UTF_8);
+        // "No tengo ese dato" solo aplica si tampoco responde el CATÁLOGO de las instrucciones.
+        assertTrue(texto.contains("tampoco el CATÁLOGO"));
+    }
+
+    @Test
     void sinPromptsEnJava() throws IOException {
         Pattern literalDePrompt = Pattern.compile("\\.(?:system|user)\\(\".{31,}?\"\\)", Pattern.DOTALL);
         try (var fuentes = Files.walk(Path.of("src/main/java"))) {

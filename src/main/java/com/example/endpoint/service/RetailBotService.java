@@ -18,12 +18,16 @@ import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.Map;
+import java.util.regex.Pattern;
 import reactor.core.publisher.Flux;
 
 @Service
 public class RetailBotService {
 
     private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(RetailBotService.class);
+    // Una pregunta sobre devolución que trae número de pedido se decide con las reglas en Java, no con el FAQ.
+    private static final Pattern PEDIDO = Pattern.compile("PED-\\d+", Pattern.CASE_INSENSITIVE);
+    private static final Pattern DEVOLVER = Pattern.compile("devol|reembols|cambi", Pattern.CASE_INSENSITIVE);
 
     private final IntentClassifier classifier;
     private final ConversationStateStore estados;
@@ -71,6 +75,10 @@ public class RetailBotService {
 
     private Respuesta decidir(String conversationId, String mensaje) {
         Intencion intencion = classifier.clasificar(conversationId, mensaje);
+        if (intencion == Intencion.INFO && mensaje != null
+                && PEDIDO.matcher(mensaje).find() && DEVOLVER.matcher(mensaje).find()) {
+            intencion = Intencion.DEVOLUCION;
+        }
         Pendiente pendiente = estados.get(conversationId);
         if (!(pendiente instanceof Pendiente.Ninguno)) {
             Respuesta continuacion = continuarPendiente(conversationId, mensaje, intencion, pendiente);

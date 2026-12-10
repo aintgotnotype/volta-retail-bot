@@ -62,13 +62,30 @@ class RetailBotServiceTest {
                 new InfoFlow(catalogo), new CharlaFlow(), new CierreFlow(), null, null, null, ragAdvisor);
     }
     @Test
+    void politicaConNumeroDePedidoVaAlFlujoDeDevolucion() {
+        String mensaje = "¿cuál es la política de devoluciones de PED-441?";
+        when(classifier.clasificar("c-1", mensaje)).thenReturn(Intencion.INFO);
+        when(extractor.pedido("c-1", mensaje)).thenReturn(new SolicitudDevolucion("PED-441", null));
+
+        Respuesta respuesta = service.preparar("c-1", mensaje);
+
+        assertEquals("devolucion", respuesta.prompt());
+        assertInstanceOf(ResultadoDevolucion.AplicaFaltaMotivo.class, respuesta.vars().get("caso"));
+    }
+
+    @Test
+    void politicaSinNumeroDePedidoSigueEnInfo() {
+        when(classifier.clasificar("c-1", "¿cuál es la política de devoluciones?")).thenReturn(Intencion.INFO);
+        assertEquals("info", service.preparar("c-1", "¿cuál es la política de devoluciones?").prompt());
+    }
+
+    @Test
     void soloInfoUsaRag() {
         assertEquals(List.of(ragAdvisor), service.advisorsExtra(new Respuesta("info", Map.of(), null, false)));
         for (String flujo : List.of("stock", "devolucion", "rastreo", "charla", "cierre")) {
             assertEquals(List.of(), service.advisorsExtra(new Respuesta(flujo, Map.of(), null, false)), flujo);
         }
     }
-
 
     @Test
     void infoIncluyeCatalogoConStock() {
