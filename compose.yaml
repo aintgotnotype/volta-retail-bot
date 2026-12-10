@@ -1,0 +1,15 @@
+services:
+  pgvector:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_DB: volta
+      POSTGRES_USER: volta
+      POSTGRES_PASSWORD: volta
+    ports:
+      - "5432:5432"
+    labels:
+      org.springframework.boot.service-connection: postgres
+    volumes:
+      - volta-pgdata:/var/lib/postgresql/data
+volumes:
+  volta-pgdata:
