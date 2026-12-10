@@ -27,6 +27,14 @@ La página muestra un saludo local al cargar. La primera llamada al modelo ocurr
 5. Pregunta por `PED-443`. Se rechaza porque el JSON indica 45 días transcurridos, fuera del plazo de 30 días.
 6. Di «No, gracias». Volt se despide, cierra la conversación y la interfaz habilita «Nueva conversación».
 
+Para mostrar la consulta del catálogo, en una conversación nueva:
+
+- «¿Qué camisetas tienes?» → lista la Camiseta Oversize con colores, tallas con stock y precio.
+- «La negra en L» → L negra está agotada; ofrece la talla más cercana del mismo color (XL negra).
+- «¿Qué más venden aparte de camisetas?» → resume el resto del catálogo con stock.
+
+El catálogo trae las filas del PDF (Sudadera Volt, Jogger Urban, Cap Volt) más los productos que muestra la tienda del kit de marca (Camiseta Oversize, Jeans Holgados, Hoodie Clásico). En cada turno, el log de la app muestra el flujo, el caso y los datos que decidió Java (`flujo=stock caso=AGOTADO_CON_ALTERNATIVA datos=...`), lo que sirve para explicar en la exposición que el modelo no inventa disponibilidad.
+
 `diasTranscurridos` se usa tal como aparece en `pedidos.json`; no se calcula a partir de la fecha. Por eso la demostración da el mismo resultado cualquier día.
 
 ## Configuración del modelo

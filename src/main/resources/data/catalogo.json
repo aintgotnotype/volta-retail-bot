@@ -6,5 +6,17 @@
   {"id":"P001","producto":"Sudadera Volt","talla":"S","color":"Negro","stock":2,"precio":650},
   {"id":"P004","producto":"Sudadera Volt","talla":"M","color":"Blanco","stock":3,"precio":650},
   {"id":"P002","producto":"Jogger Urban","talla":"M","color":"Gris","stock":0,"precio":550},
-  {"id":"P002","producto":"Jogger Urban","talla":"L","color":"Gris","stock":6,"precio":550}
+  {"id":"P002","producto":"Jogger Urban","talla":"L","color":"Gris","stock":6,"precio":550},
+  {"id":"P005","producto":"Camiseta Oversize","talla":"S","color":"Negro","stock":4,"precio":350},
+  {"id":"P005","producto":"Camiseta Oversize","talla":"M","color":"Negro","stock":8,"precio":350},
+  {"id":"P005","producto":"Camiseta Oversize","talla":"L","color":"Negro","stock":0,"precio":350},
+  {"id":"P005","producto":"Camiseta Oversize","talla":"XL","color":"Negro","stock":3,"precio":350},
+  {"id":"P006","producto":"Camiseta Oversize","talla":"M","color":"Blanco","stock":5,"precio":350},
+  {"id":"P006","producto":"Camiseta Oversize","talla":"L","color":"Blanco","stock":2,"precio":350},
+  {"id":"P007","producto":"Jeans Holgados","talla":"S","color":"Azul","stock":2,"precio":790},
+  {"id":"P007","producto":"Jeans Holgados","talla":"M","color":"Azul","stock":6,"precio":790},
+  {"id":"P007","producto":"Jeans Holgados","talla":"L","color":"Azul","stock":4,"precio":790},
+  {"id":"P008","producto":"Hoodie Clásico","talla":"S","color":"Amarillo","stock":0,"precio":720},
+  {"id":"P008","producto":"Hoodie Clásico","talla":"M","color":"Amarillo","stock":5,"precio":720},
+  {"id":"P008","producto":"Hoodie Clásico","talla":"L","color":"Amarillo","stock":3,"precio":720}
 ]

@@ -23,22 +23,33 @@ public class StockService {
         this.catalogo = catalogo;
     }
 
-    public ResultadoStock consultar(ConsultaProducto consulta) {
-        if (consulta == null || vacio(consulta.producto())) {
-            List<String> faltantes = consulta == null || vacio(consulta.talla())
+    public ResultadoStock consultar(ConsultaProducto pedida) {
+        if (pedida == null || vacio(pedida.producto())) {
+            List<String> faltantes = pedida == null || vacio(pedida.talla())
                     ? List.of("producto", "talla")
                     : List.of("producto");
-            return new ResultadoStock.FaltanDatos(consulta, faltantes);
+            return new ResultadoStock.FaltanDatos(pedida, faltantes, conStock(catalogo.todos()));
         }
 
-        List<Producto> delProducto = catalogo.todos().stream()
-                .filter(p -> igual(p.producto(), consulta.producto()))
-                .toList();
-        if (delProducto.isEmpty()) {
-            return new ResultadoStock.NoExiste(consulta.producto(), catalogo.nombresProductos());
+        List<String> nombres = nombresQueCoinciden(pedida.producto());
+        if (nombres.isEmpty()) {
+            return new ResultadoStock.NoExiste(
+                    pedida.producto(), catalogo.nombresProductos(), conStock(catalogo.todos()));
         }
+        if (nombres.size() > 1) {
+            // Nombre genérico o ambiguo ("volt", "camisetas" con varios modelos): ofrecer los modelos.
+            List<Producto> candidatos = catalogo.todos().stream()
+                    .filter(p -> nombres.contains(p.producto()))
+                    .toList();
+            return new ResultadoStock.FaltanDatos(pedida, List.of("producto"), conStock(candidatos));
+        }
+
+        ConsultaProducto consulta = new ConsultaProducto(nombres.getFirst(), pedida.talla(), pedida.color());
+        List<Producto> delProducto = catalogo.todos().stream()
+                .filter(p -> p.producto().equals(consulta.producto()))
+                .toList();
         if (vacio(consulta.talla())) {
-            return new ResultadoStock.FaltanDatos(consulta, List.of("talla"));
+            return new ResultadoStock.FaltanDatos(consulta, List.of("talla"), conStock(delProducto));
         }
 
         String color = consulta.color();
@@ -48,14 +59,14 @@ public class StockService {
                     .map(Texto::normalizar)
                     .collect(Collectors.toSet());
             if (colores.size() != 1) {
-                return new ResultadoStock.FaltanDatos(consulta, List.of("color"));
+                return new ResultadoStock.FaltanDatos(consulta, List.of("color"), conStock(delProducto));
             }
             color = delProducto.getFirst().color();
         }
 
         String colorSeleccionado = color;
         List<Producto> delColor = delProducto.stream()
-                .filter(p -> igual(p.color(), colorSeleccionado))
+                .filter(p -> mismoColor(p.color(), colorSeleccionado))
                 .toList();
         if (delColor.isEmpty()) {
             List<Producto> opciones = delProducto.stream()
@@ -94,8 +105,62 @@ public class StockService {
                 .orElse(null);
     }
 
+    /**
+     * Nombres del catálogo que coinciden con lo que escribió el cliente: primero coincidencia exacta;
+     * si no, los que comparten más palabras (sin plural: "camisetas" encuentra "Camiseta Oversize").
+     */
+    List<String> nombresQueCoinciden(String producto) {
+        List<String> nombres = catalogo.nombresProductos();
+        List<String> exactos = nombres.stream().filter(n -> igual(n, producto)).toList();
+        if (!exactos.isEmpty()) {
+            return exactos;
+        }
+        List<String> palabras = java.util.Arrays.stream(Texto.normalizar(producto).split("\\s+"))
+                .filter(p -> p.length() >= 3)
+                .map(StockService::raiz)
+                .toList();
+        Map<String, Long> puntaje = nombres.stream().collect(Collectors.toMap(
+                Function.identity(),
+                n -> palabras.stream().filter(Texto.normalizar(n)::contains).count(),
+                (a, b) -> a,
+                java.util.LinkedHashMap::new));
+        long mejor = puntaje.values().stream().mapToLong(Long::longValue).max().orElse(0);
+        if (mejor == 0) {
+            return List.of();
+        }
+        return puntaje.entrySet().stream()
+                .filter(e -> e.getValue() == mejor)
+                .map(Map.Entry::getKey)
+                .toList();
+    }
+
+    private static String raiz(String palabra) {
+        String p = palabra.equals("playera") || palabra.equals("playeras") ? "camiseta" : palabra;
+        return p.endsWith("s") && p.length() > 4 ? p.substring(0, p.length() - 1) : p;
+    }
+
+    private static List<Producto> conStock(List<Producto> productos) {
+        return productos.stream().filter(p -> p.stock() > 0).toList();
+    }
+
     private int indiceTalla(String talla) {
         return TALLAS.indexOf(Texto.normalizar(talla));
+    }
+
+    /** Compara colores sin importar género ni número: "negra", "negros" y "Negro" son el mismo color. */
+    static boolean mismoColor(String a, String b) {
+        return raizColor(a) != null && raizColor(a).equals(raizColor(b));
+    }
+
+    private static String raizColor(String color) {
+        String c = Texto.normalizar(color);
+        if (c == null || c.isBlank()) {
+            return null;
+        }
+        if (c.endsWith("s") && c.length() > 4) {
+            c = c.substring(0, c.length() - 1);
+        }
+        return (c.endsWith("a") || c.endsWith("o")) && c.length() > 3 ? c.substring(0, c.length() - 1) : c;
     }
 
     private boolean igual(String a, String b) {

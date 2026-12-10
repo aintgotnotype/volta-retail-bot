@@ -54,7 +54,19 @@ class RetailBotServiceTest {
         DevolucionFlow devolucion = new DevolucionFlow(extractor,
                 new DevolucionService(pedidos, devoluciones), estados);
         service = new RetailBotService(classifier, estados, stock, rastreo, devolucion,
-                new InfoFlow(), new CharlaFlow(), new CierreFlow(), null, null, null);
+                new InfoFlow(catalogo), new CharlaFlow(), new CierreFlow(), null, null, null);
+    }
+
+    @Test
+    void infoIncluyeCatalogoConStock() {
+        when(classifier.clasificar("c-1", "¿qué más venden?")).thenReturn(Intencion.INFO);
+
+        Respuesta respuesta = service.preparar("c-1", "¿qué más venden?");
+
+        String catalogo = respuesta.vars().get("catalogo").toString();
+        assertTrue(catalogo.contains("Jeans Holgados") && catalogo.contains("Hoodie Clásico"));
+        // L negro de la camiseta tiene stock 0: no aparece.
+        assertTrue(catalogo.contains("Camiseta Oversize · Negro · $350 · tallas: S (4), M (8), XL (3)"));
     }
 
     @Test

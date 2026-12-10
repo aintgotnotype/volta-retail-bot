@@ -21,6 +21,8 @@ import reactor.core.publisher.Flux;
 @Service
 public class RetailBotService {
 
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(RetailBotService.class);
+
     private final IntentClassifier classifier;
     private final ConversationStateStore estados;
     private final StockFlow stock;
@@ -104,6 +106,9 @@ public class RetailBotService {
     }
 
     public Flux<String> stream(String conversationId, Respuesta respuesta) {
+        log.info("[{}] flujo={} caso={} datos={}", conversationId, respuesta.prompt(),
+                respuesta.vars().getOrDefault("tipo", "-"),
+                String.valueOf(respuesta.vars().getOrDefault("datos", "-")).replace('\n', '|'));
         // Instrucciones de la intención + DATOS reales van como system; el texto del cliente va como user.
         // Así MessageChatMemoryAdvisor guarda la conversación real (cliente/bot) y no las instrucciones.
         String instrucciones = prompts.render("system", Map.of()) + "\n\n"

@@ -23,7 +23,8 @@ class PromptsTest {
         for (String nombre : ARCHIVOS) {
             assertTrue(new DefaultResourceLoader().getResource("classpath:prompts/" + nombre + ".st").exists(), nombre);
         }
-        assertTrue(prompts.render("stock", Map.of("resultado", "X")).contains("X"));
+        String stock = prompts.render("stock", Map.of("tipo", "FALTAN_DATOS", "datos", "X-DATOS"));
+        assertTrue(stock.contains("FALTAN_DATOS") && stock.contains("X-DATOS"));
     }
 
     @Test
