@@ -1,0 +1,38 @@
+package com.example.endpoint.config;
+
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.Map;
+import java.util.regex.Pattern;
+import org.junit.jupiter.api.Test;
+import org.springframework.core.io.DefaultResourceLoader;
+
+class PromptsTest {
+
+    private static final String[] ARCHIVOS = {
+        "system", "clasificacion", "extraer-producto", "extraer-pedido", "stock",
+        "rastreo", "devolucion", "info", "charla", "cierre"
+    };
+
+    @Test
+    void existenLosDiezPromptsYStockSeRenderiza() {
+        Prompts prompts = new Prompts(new DefaultResourceLoader());
+        for (String nombre : ARCHIVOS) {
+            assertTrue(new DefaultResourceLoader().getResource("classpath:prompts/" + nombre + ".st").exists(), nombre);
+        }
+        assertTrue(prompts.render("stock", Map.of("resultado", "X")).contains("X"));
+    }
+
+    @Test
+    void sinPromptsEnJava() throws IOException {
+        Pattern literalDePrompt = Pattern.compile("\\.(?:system|user)\\(\".{31,}?\"\\)", Pattern.DOTALL);
+        try (var fuentes = Files.walk(Path.of("src/main/java"))) {
+            for (Path archivo : fuentes.filter(path -> path.toString().endsWith(".java")).toList()) {
+                assertTrue(!literalDePrompt.matcher(Files.readString(archivo)).find(), archivo.toString());
+            }
+        }
+    }
+}

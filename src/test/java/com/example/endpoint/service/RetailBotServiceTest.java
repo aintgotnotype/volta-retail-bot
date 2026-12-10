@@ -1,0 +1,164 @@
+package com.example.endpoint.service;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
+
+import com.example.endpoint.model.ConsultaProducto;
+import com.example.endpoint.model.Intencion;
+import com.example.endpoint.model.ResultadoDevolucion;
+import com.example.endpoint.model.ResultadoStock;
+import com.example.endpoint.model.SolicitudDevolucion;
+import com.example.endpoint.repository.CatalogoRepository;
+import com.example.endpoint.repository.DevolucionRepository;
+import com.example.endpoint.repository.PedidoRepository;
+import com.example.endpoint.service.flow.CharlaFlow;
+import com.example.endpoint.service.flow.CierreFlow;
+import com.example.endpoint.service.flow.DevolucionFlow;
+import com.example.endpoint.service.flow.InfoFlow;
+import com.example.endpoint.service.flow.RastreoFlow;
+import com.example.endpoint.service.flow.StockFlow;
+import com.example.endpoint.state.ConversationStateStore;
+import com.example.endpoint.state.Pendiente;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import java.nio.file.Path;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+
+class RetailBotServiceTest {
+
+    @TempDir
+    Path tempDir;
+
+    private IntentClassifier classifier;
+    private Extractor extractor;
+    private ConversationStateStore estados;
+    private RetailBotService service;
+
+    @BeforeEach
+    void setUp() {
+        ObjectMapper mapper = new ObjectMapper().findAndRegisterModules();
+        classifier = mock(IntentClassifier.class);
+        extractor = mock(Extractor.class);
+        estados = new ConversationStateStore();
+        CatalogoRepository catalogo = new CatalogoRepository(mapper);
+        PedidoRepository pedidos = new PedidoRepository(mapper);
+        DevolucionRepository devoluciones = new DevolucionRepository(tempDir.resolve("devoluciones.json"), true, mapper);
+        StockFlow stock = new StockFlow(extractor, new StockService(catalogo), estados);
+        RastreoFlow rastreo = new RastreoFlow(extractor, pedidos, estados);
+        DevolucionFlow devolucion = new DevolucionFlow(extractor,
+                new DevolucionService(pedidos, devoluciones), estados);
+        service = new RetailBotService(classifier, estados, stock, rastreo, devolucion,
+                new InfoFlow(), new CharlaFlow(), new CierreFlow(), null, null, null);
+    }
+
+    @Test
+    void stockAgotado() {
+        when(classifier.clasificar("c-1", "¿Tienes L negra?")).thenReturn(Intencion.STOCK);
+        when(extractor.producto("c-1", "¿Tienes L negra?"))
+                .thenReturn(new ConsultaProducto("Sudadera Volt", "L", "Negro"));
+
+        Respuesta respuesta = service.preparar("c-1", "¿Tienes L negra?");
+
+        assertEquals("stock", respuesta.prompt());
+        assertInstanceOf(ResultadoStock.Agotado.class, respuesta.vars().get("resultado"));
+        assertNull(respuesta.card());
+    }
+
+    @Test
+    void devolucionEnDosTurnos() {
+        when(classifier.clasificar("c-1", "Quiero devolver PED-441")).thenReturn(Intencion.DEVOLUCION);
+        when(classifier.clasificar("c-1", "me quedó grande")).thenReturn(Intencion.CHARLA);
+        when(extractor.pedido("c-1", "Quiero devolver PED-441"))
+                .thenReturn(new SolicitudDevolucion("PED-441", null));
+        when(extractor.pedido("c-1", "me quedó grande"))
+                .thenReturn(new SolicitudDevolucion(null, "me quedó grande"));
+
+        Respuesta primera = service.preparar("c-1", "Quiero devolver PED-441");
+        assertInstanceOf(ResultadoDevolucion.AplicaFaltaMotivo.class, primera.vars().get("caso"));
+        assertEquals(new Pendiente.EsperandoMotivo("PED-441"), estados.get("c-1"));
+
+        Respuesta segunda = service.preparar("c-1", "me quedó grande");
+        ResultadoDevolucion.Registrada resultado = assertInstanceOf(
+                ResultadoDevolucion.Registrada.class, segunda.vars().get("caso"));
+        assertEquals("DEV-089", resultado.devolucion().folio());
+        assertInstanceOf(CardDevolucion.class, segunda.card());
+        assertInstanceOf(Pendiente.Ninguno.class, estados.get("c-1"));
+    }
+
+    @Test
+    void devolucionSinNumero() {
+        when(classifier.clasificar("c-1", "Quiero devolverlo")).thenReturn(Intencion.DEVOLUCION);
+        when(classifier.clasificar("c-1", "PED-441")).thenReturn(Intencion.CHARLA);
+        when(extractor.pedido("c-1", "Quiero devolverlo"))
+                .thenReturn(new SolicitudDevolucion(null, null));
+        when(extractor.pedido("c-1", "PED-441"))
+                .thenReturn(new SolicitudDevolucion("PED-441", null));
+
+        service.preparar("c-1", "Quiero devolverlo");
+        assertInstanceOf(Pendiente.EsperandoPedidoDevolucion.class, estados.get("c-1"));
+
+        Respuesta respuesta = service.preparar("c-1", "PED-441");
+        assertInstanceOf(ResultadoDevolucion.AplicaFaltaMotivo.class, respuesta.vars().get("caso"));
+        assertEquals(new Pendiente.EsperandoMotivo("PED-441"), estados.get("c-1"));
+    }
+
+    @Test
+    void plazoVencidoCierraFlujo() {
+        when(classifier.clasificar("c-1", "Devolver PED-443")).thenReturn(Intencion.DEVOLUCION);
+        when(extractor.pedido("c-1", "Devolver PED-443"))
+                .thenReturn(new SolicitudDevolucion("PED-443", "Ya no lo quiero"));
+
+        Respuesta respuesta = service.preparar("c-1", "Devolver PED-443");
+
+        assertInstanceOf(ResultadoDevolucion.PlazoVencido.class, respuesta.vars().get("caso"));
+        assertInstanceOf(Pendiente.Ninguno.class, estados.get("c-1"));
+        assertFalse(respuesta.cierra());
+    }
+
+    @Test
+    void cambioDeTemaCancelaPendiente() {
+        estados.set("c-1", new Pendiente.EsperandoMotivo("PED-441"));
+        when(classifier.clasificar("c-1", "¿Hay jogger?" )).thenReturn(Intencion.STOCK);
+        when(extractor.producto("c-1", "¿Hay jogger?"))
+                .thenReturn(new ConsultaProducto("Jogger Urban", "S", "Gris"));
+
+        Respuesta respuesta = service.preparar("c-1", "¿Hay jogger?");
+
+        assertEquals("stock", respuesta.prompt());
+        assertInstanceOf(Pendiente.Ninguno.class, estados.get("c-1"));
+    }
+
+    @Test
+    void faltaTallaYLuegoLaDa() {
+        when(classifier.clasificar("c-1", "Sudadera Volt negra")).thenReturn(Intencion.STOCK);
+        when(classifier.clasificar("c-1", "en M")).thenReturn(Intencion.CHARLA);
+        when(extractor.producto("c-1", "Sudadera Volt negra"))
+                .thenReturn(new ConsultaProducto("Sudadera Volt", null, "Negro"));
+        when(extractor.producto("c-1", "en M"))
+                .thenReturn(new ConsultaProducto(null, "M", null));
+
+        Respuesta primera = service.preparar("c-1", "Sudadera Volt negra");
+        assertInstanceOf(ResultadoStock.FaltanDatos.class, primera.vars().get("resultado"));
+        assertInstanceOf(Pendiente.EsperandoDatosProducto.class, estados.get("c-1"));
+
+        Respuesta segunda = service.preparar("c-1", "en M");
+        assertInstanceOf(ResultadoStock.Disponible.class, segunda.vars().get("resultado"));
+        assertInstanceOf(Pendiente.Ninguno.class, estados.get("c-1"));
+    }
+
+    @Test
+    void despedidaCierra() {
+        when(classifier.clasificar("c-1", "No, gracias")).thenReturn(Intencion.DESPEDIDA);
+
+        Respuesta respuesta = service.preparar("c-1", "No, gracias");
+
+        assertEquals("cierre", respuesta.prompt());
+        assertTrue(respuesta.cierra());
+    }
+}

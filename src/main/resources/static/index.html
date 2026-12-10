@@ -1,0 +1,56 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FFE000">
+  <title>VOLTA — Viste tu energía</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="announcement">NUEVA COLECCIÓN</div>
+  <header class="header">
+    <a href="#inicio" aria-label="Volta, inicio"><img class="logo" src="/assets/logo-negro.svg" alt="VOLTA"></a>
+    <nav aria-label="Navegación principal"><a href="#coleccion">Novedades</a><a href="#coleccion">Ropa</a><a href="/brand.html">La marca</a></nav>
+    <a class="search-link" href="#coleccion" aria-label="Explorar prendas"><img src="/assets/icons/buscar.svg" alt=""></a>
+  </header>
+  <main id="inicio">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy"><p class="eyebrow">VOLTA / NUEVA COLECCIÓN</p><h1 id="hero-title">VISTE TU<br>ENERGÍA.</h1><a class="button" href="#coleccion">EXPLORAR <span aria-hidden="true">↗</span></a></div>
+      <div class="crop hero-photo"><img src="/assets/referencia-original.png" alt="Modelos con camiseta negra y chaqueta amarilla de Volta"></div>
+    </section>
+    <section class="collection" id="coleccion">
+      <div class="section-heading"><h2>ELIGE TU ENERGÍA</h2><span>01 — NUEVA COLECCIÓN</span></div>
+      <div class="products">
+        <article><div class="crop tee"><img src="/assets/referencia-original.png" alt="Camiseta negra oversize con símbolo amarillo"></div><h3>Camiseta Oversize</h3><p>Negro / Corte relajado</p></article>
+        <article><div class="crop jeans"><img src="/assets/referencia-original.png" alt="Jeans azules de corte holgado"></div><h3>Jeans Holgados</h3><p>Denim / Corte amplio</p></article>
+        <article><div class="crop hoodie"><img src="/assets/referencia-original.png" alt="Sudadera amarilla con capucha"></div><h3>Hoodie Clásico</h3><p>Amarillo eléctrico / Con capucha</p></article>
+      </div>
+    </section>
+    <section class="statement" id="marca"><img src="/assets/simbolo-amarillo.svg" alt=""><p>ACTIVA<br>TU ESTILO.</p><a href="/brand.html">CONOCE LA IDENTIDAD ↗</a></section>
+  </main>
+  <footer><img class="logo" src="/assets/logo-negro.svg" alt="VOLTA"><p>Viste tu energía.</p><a href="#coleccion">Novedades</a></footer>
+
+  <button id="chat-launcher" class="chat-launcher" type="button" aria-controls="chat-dialog" aria-expanded="false">
+    <img src="/assets/simbolo-amarillo.svg" alt=""><span>HABLAR CON VOLT</span>
+  </button>
+  <aside id="chat-dialog" class="chat-dialog" role="dialog" aria-modal="false" aria-labelledby="chat-title" hidden>
+    <header class="chat-header">
+      <div class="chat-assistant"><img class="chat-avatar" src="/assets/simbolo-amarillo.svg" alt=""><div><p>ASISTENTE VOLTA</p><h2 id="chat-title">Volt <span aria-label="en línea"></span></h2></div></div>
+      <button id="chat-close" class="chat-close" type="button" aria-label="Cerrar chat">×</button>
+    </header>
+    <p class="chat-caption">STOCK · PEDIDOS · DEVOLUCIONES</p>
+    <section id="conversation" class="conversation" aria-live="polite" aria-label="Conversación">
+      <div id="messages" class="messages"></div>
+    </section>
+    <form id="chat-form" class="chat-composer">
+      <label class="sr-only" for="message-input">Escribe tu mensaje</label>
+      <input id="message-input" name="message" type="text" maxlength="1000" autocomplete="off" placeholder="Escribe tu mensaje…" required>
+      <button id="send-button" class="chat-send" type="submit" aria-label="Enviar mensaje">ENVIAR ↗</button>
+      <button id="new-conversation" class="chat-new" type="button" hidden>NUEVA CONVERSACIÓN ↗</button>
+    </form>
+  </aside>
+</body>
+</html>

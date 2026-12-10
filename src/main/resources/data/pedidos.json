@@ -1,0 +1,5 @@
+[
+  {"numero":"PED-441","cliente":"Luis M.","producto":"Sudadera Volt M","fecha":"2025-08-25","estado":"Entregado","diasTranscurridos":15},
+  {"numero":"PED-442","cliente":"Sara R.","producto":"Jogger Urban S","fecha":"2025-09-01","estado":"En camino","diasTranscurridos":8},
+  {"numero":"PED-443","cliente":"Diego T.","producto":"Cap Volt Única","fecha":"2025-06-10","estado":"Entregado","diasTranscurridos":45}
+]

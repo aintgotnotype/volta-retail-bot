@@ -1,0 +1,5 @@
+# Dirección de generación
+
+Herramienta del concepto original: generador de imágenes integrado.
+
+Crear una presentación de identidad y maqueta ecommerce para VOLTA, tienda juvenil de streetwear. Paleta amarillo eléctrico #FFE000, negro #111111 y blanco cálido #F5F5F0. Logo geométrico pesado e inclinado con una V que funcione como rayo independiente. Estética editorial de moda urbana, energía y aventura. Mostrar escritorio y adaptación móvil, iconos coherentes de búsqueda, favoritos, bolsa y perfil, símbolo sobre amarillo y negro, etiqueta de ropa y paleta. Fotografía de dos modelos adultos con camiseta negra oversize y chaqueta amarilla frente a concreto. Cabecera «NUEVA COLECCIÓN», titular «VISTE TU ENERGÍA.», botón «EXPLORAR». Catálogo con «Camiseta Oversize», «Jeans Holgados» y «Hoodie Clásico». Diseño limpio, legible, de alto contraste, sin resplandores neón ni saturación de rayos. La imagen original incluida es la referencia aprobada para detalles precisos; este texto resume la dirección y no garantiza una regeneración idéntica.

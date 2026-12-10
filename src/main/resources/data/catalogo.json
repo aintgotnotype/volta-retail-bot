@@ -1,0 +1,10 @@
+[
+  {"id":"P001","producto":"Sudadera Volt","talla":"M","color":"Negro","stock":5,"precio":650},
+  {"id":"P001","producto":"Sudadera Volt","talla":"L","color":"Negro","stock":0,"precio":650},
+  {"id":"P002","producto":"Jogger Urban","talla":"S","color":"Gris","stock":3,"precio":550},
+  {"id":"P003","producto":"Cap Volt","talla":"Única","color":"Blanco","stock":10,"precio":280},
+  {"id":"P001","producto":"Sudadera Volt","talla":"S","color":"Negro","stock":2,"precio":650},
+  {"id":"P004","producto":"Sudadera Volt","talla":"M","color":"Blanco","stock":3,"precio":650},
+  {"id":"P002","producto":"Jogger Urban","talla":"M","color":"Gris","stock":0,"precio":550},
+  {"id":"P002","producto":"Jogger Urban","talla":"L","color":"Gris","stock":6,"precio":550}
+]
