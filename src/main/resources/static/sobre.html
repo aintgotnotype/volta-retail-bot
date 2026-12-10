@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FFE000">
+  <title>Sobre Volta — Viste tu energía</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="header">
+    <a class="header-logo" href="/" aria-label="Volta, inicio"><img class="logo" src="/assets/logo-negro.svg" alt="VOLTA"></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+      <img src="/assets/icons/menu.svg" alt=""><span class="sr-only">Menú</span>
+    </button>
+    <nav id="main-nav" class="main-nav" aria-label="Navegación principal">
+      <a href="/#coleccion">Colección</a>
+      <a href="/sobre.html" aria-current="page">Sobre Volta</a>
+      <a href="/#ayuda">Ayuda</a>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <section class="about-hero" aria-labelledby="sobre-title">
+      <div class="hero-copy">
+        <h1 id="sobre-title">Ropa urbana con energía propia.</h1>
+        <p class="hero-lead">Siluetas amplias, negro y amarillo eléctrico, y una V que se reconoce a la distancia.</p>
+      </div>
+      <div class="crop hero-photo"><img src="/assets/referencia-original.png" alt="Dos modelos con ropa de Volta frente a un muro de concreto"></div>
+    </section>
+
+    <section class="about" aria-label="Qué es Volta">
+      <p class="about-lead">Volta es una tienda de ropa urbana para quienes visten a su manera. Vendemos prendas de corte amplio con una identidad que se hace notar, en línea y en tienda física.</p>
+      <ul class="values">
+        <li><h2>Expresión</h2><p>Vestir de una manera propia, sin uniformes.</p></li>
+        <li><h2>Movimiento</h2><p>Una identidad visual activa y urbana, del rayo a la diagonal.</p></li>
+        <li><h2>Claridad</h2><p>Información de producto y ayuda fáciles de entender, sin letras chiquitas.</p></li>
+      </ul>
+      <a class="button" href="/#coleccion">Explorar colección <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-brand">
+      <img class="logo" src="/assets/logo-negro.svg" alt="VOLTA">
+      <p>Viste tu energía.</p>
+    </div>
+    <nav class="footer-group" aria-labelledby="footer-explorar"><h2 id="footer-explorar">Explorar</h2><a href="/#coleccion">Colección</a></nav>
+    <nav class="footer-group" aria-labelledby="footer-ayuda"><h2 id="footer-ayuda">Ayuda</h2><a href="/#ayuda">Hablar con Volt</a><p>Devoluciones dentro de 30 días tras la entrega.</p></nav>
+    <nav class="footer-group" aria-labelledby="footer-volta"><h2 id="footer-volta">Volta</h2><a href="/sobre.html">Sobre Volta</a></nav>
+  </footer>
+</body>
+</html>

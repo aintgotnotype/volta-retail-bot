@@ -9,6 +9,24 @@
   const launcher = document.querySelector("#chat-launcher");
   const chatDialog = document.querySelector("#chat-dialog");
   const closeButton = document.querySelector("#chat-close");
+  // Menú móvil (todas las páginas).
+  function setupMenu() {
+    const menuToggle = document.querySelector(".menu-toggle");
+    const mainNav = document.querySelector("#main-nav");
+    if (!menuToggle || !mainNav) return;
+    const setMenu = (open) => {
+      mainNav.classList.toggle("is-open", open);
+      menuToggle.setAttribute("aria-expanded", String(open));
+    };
+    menuToggle.addEventListener("click", () => setMenu(!mainNav.classList.contains("is-open")));
+    mainNav.addEventListener("click", (event) => { if (event.target.closest("a")) setMenu(false); });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && mainNav.classList.contains("is-open")) { setMenu(false); menuToggle.focus(); }
+    });
+  }
+  setupMenu();
+  if (!form) return; // Páginas sin chat (Sobre Volta).
+
   let conversationId = sessionStorage.getItem(storageKey) || crypto.randomUUID();
   sessionStorage.setItem(storageKey, conversationId);
 
@@ -19,11 +37,13 @@
   function addMessage(role, text = "") {
     const row = document.createElement("div");
     row.className = `message-row ${role}`;
-    if (role === "bot") {
-      const avatar = document.createElement("img");
+    if (role.startsWith("bot")) {
+      const avatar = document.createElement("span");
       avatar.className = "message-avatar";
-      avatar.src = "/img/avatar-volt.svg";
-      avatar.alt = "";
+      const symbol = document.createElement("img");
+      symbol.src = "/assets/simbolo-amarillo.svg";
+      symbol.alt = "";
+      avatar.append(symbol);
       row.append(avatar);
     }
     const bubble = document.createElement("div");
@@ -36,7 +56,7 @@
   }
 
   function showWelcome() {
-    addMessage("bot", "¡Qué onda! Soy Volt ⚡ Puedo revisar tallas, rastrear tu pedido o ayudarte con una devolución. ¿Qué necesitas?");
+    addMessage("bot", "Hola, soy Volt. Te ayudo a consultar tallas, seguir tu pedido o revisar una devolución. ¿Qué necesitas?");
   }
 
   function setBusy(busy) {
@@ -118,7 +138,7 @@
   }
 
   async function consumeStream(response, assistant) {
-    if (!response.ok || !response.body) throw new Error("No se pudo conectar con Volt.");
+    if (!response.ok || !response.body) throw new Error("No pude conectar. Inténtalo de nuevo.");
     const reader = response.body.getReader();
     const decoder = new TextDecoder();
     let buffer = "";
@@ -184,7 +204,7 @@
       }
     } catch (error) {
       assistant.row.remove();
-      addMessage("bot error", error.message || "No pude conectar con Volta. Intenta otra vez.");
+      addMessage("bot error", "No pude conectar. Inténtalo de nuevo.");
       setBusy(false);
       input.focus();
     }
@@ -202,17 +222,63 @@
     input.focus();
   });
 
-  launcher.addEventListener("click", () => {
+  // En móvil el panel ocupa toda la pantalla: se comporta como diálogo modal.
+  const mobile = window.matchMedia("(max-width: 700px)");
+  let returnFocus = null;
+
+  function openChat(prefill) {
+    returnFocus = document.activeElement instanceof HTMLElement ? document.activeElement : launcher;
     chatDialog.hidden = false;
+    chatDialog.setAttribute("aria-modal", mobile.matches ? "true" : "false");
+    document.body.classList.toggle("chat-abierto", mobile.matches);
     launcher.setAttribute("aria-expanded", "true");
+    if (typeof prefill === "string" && !input.disabled) {
+      input.value = prefill;
+    }
     input.focus();
-  });
+    const end = input.value.length;
+    input.setSelectionRange(end, end);
+  }
+
+  launcher.addEventListener("click", () => openChat());
 
   function closeChat() {
     chatDialog.hidden = true;
+    document.body.classList.remove("chat-abierto");
     launcher.setAttribute("aria-expanded", "false");
-    launcher.focus();
+    (returnFocus && document.contains(returnFocus) && returnFocus !== launcher ? returnFocus : launcher).focus();
   }
+
+  // Botones que abren a Volt con la pregunta escrita (el cliente decide si la envía).
+  document.querySelectorAll("[data-ask]").forEach((button) => {
+    button.addEventListener("click", () => openChat(button.dataset.ask));
+  });
+
+
+  // Tarjetas: precio, colores y tallas reales desde /api/catalogo. Si falla, no se muestra nada inventado.
+  async function loadCatalog() {
+    const cards = document.querySelectorAll(".product[data-producto]");
+    if (!cards.length) return;
+    try {
+      const response = await fetch("/api/catalogo", { headers: { Accept: "application/json" } });
+      if (!response.ok) return;
+      const catalog = await response.json();
+      cards.forEach((card) => {
+        const item = catalog.find((entry) => entry.producto === card.dataset.producto);
+        if (!item) return;
+        const fill = (selector, text) => {
+          const node = card.querySelector(selector);
+          if (node && text) { node.textContent = text; node.hidden = false; }
+        };
+        fill("[data-precio]", item.precio ? `$${item.precio} MXN` : "");
+        fill("[data-colores]", item.colores?.length ? `Colores: ${item.colores.join(", ")}` : "");
+        fill("[data-tallas]", item.tallas?.length ? `Tallas con existencia: ${item.tallas.join(", ")}` : "Sin existencias por ahora");
+      });
+    } catch {
+      /* Sin datos reales, las tarjetas solo muestran nombre y descripción. */
+    }
+  }
+  loadCatalog();
 
   closeButton.addEventListener("click", closeChat);
   chatDialog.addEventListener("keydown", (event) => {

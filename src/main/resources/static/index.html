@@ -10,46 +10,121 @@
   <script src="/app.js" defer></script>
 </head>
 <body>
-  <div class="announcement">NUEVA COLECCIÓN</div>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <div class="announcement">Nueva colección</div>
   <header class="header">
-    <a href="#inicio" aria-label="Volta, inicio"><img class="logo" src="/assets/logo-negro.svg" alt="VOLTA"></a>
-    <nav aria-label="Navegación principal"><a href="#coleccion">Novedades</a><a href="#coleccion">Ropa</a><a href="/brand.html">La marca</a></nav>
-    <a class="search-link" href="#coleccion" aria-label="Explorar prendas"><img src="/assets/icons/buscar.svg" alt=""></a>
+    <a class="header-logo" href="/" aria-label="Volta, inicio"><img class="logo" src="/assets/logo-negro.svg" alt="VOLTA"></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+      <img src="/assets/icons/menu.svg" alt=""><span class="sr-only">Menú</span>
+    </button>
+    <nav id="main-nav" class="main-nav" aria-label="Navegación principal">
+      <a href="#coleccion">Colección</a>
+      <a href="/sobre.html">Sobre Volta</a>
+      <a href="#ayuda">Ayuda</a>
+    </nav>
   </header>
-  <main id="inicio">
+
+  <main id="contenido">
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-copy"><p class="eyebrow">VOLTA / NUEVA COLECCIÓN</p><h1 id="hero-title">VISTE TU<br>ENERGÍA.</h1><a class="button" href="#coleccion">EXPLORAR <span aria-hidden="true">↗</span></a></div>
-      <div class="crop hero-photo"><img src="/assets/referencia-original.png" alt="Modelos con camiseta negra y chaqueta amarilla de Volta"></div>
+      <div class="hero-copy">
+        <h1 id="hero-title">Viste tu<br>energía.</h1>
+        <p class="hero-lead">Siluetas amplias. Actitud urbana. Encuentra tu próximo look.</p>
+        <a class="button" href="#coleccion">Explorar colección <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="crop hero-photo"><img src="/assets/referencia-original.png" alt="Dos modelos con camiseta negra oversize y chaqueta amarilla de Volta frente a un muro de concreto"></div>
     </section>
-    <section class="collection" id="coleccion">
-      <div class="section-heading"><h2>ELIGE TU ENERGÍA</h2><span>01 — NUEVA COLECCIÓN</span></div>
+
+    <section class="collection" id="coleccion" aria-labelledby="coleccion-title">
+      <div class="section-heading">
+        <h2 id="coleccion-title">Elige tu energía</h2>
+        <p>Precios, colores y tallas con existencia, tomados del catálogo de la tienda.</p>
+      </div>
       <div class="products">
-        <article><div class="crop tee"><img src="/assets/referencia-original.png" alt="Camiseta negra oversize con símbolo amarillo"></div><h3>Camiseta Oversize</h3><p>Negro / Corte relajado</p></article>
-        <article><div class="crop jeans"><img src="/assets/referencia-original.png" alt="Jeans azules de corte holgado"></div><h3>Jeans Holgados</h3><p>Denim / Corte amplio</p></article>
-        <article><div class="crop hoodie"><img src="/assets/referencia-original.png" alt="Sudadera amarilla con capucha"></div><h3>Hoodie Clásico</h3><p>Amarillo eléctrico / Con capucha</p></article>
+        <article class="product" data-producto="Camiseta Oversize">
+          <div class="crop tee"><img src="/assets/referencia-original.png" alt="Camiseta negra oversize con el símbolo amarillo de Volta"></div>
+          <div class="product-body">
+            <h3>Camiseta Oversize</h3>
+            <p class="product-cut">Silueta amplia con el símbolo eléctrico de Volta.</p>
+            <p class="product-price" data-precio hidden></p>
+            <p class="product-meta" data-colores hidden></p>
+            <p class="product-meta" data-tallas hidden></p>
+            <button class="product-action" type="button" data-ask="¿Qué tallas tienen de la Camiseta Oversize?">Consultar tallas</button>
+          </div>
+        </article>
+        <article class="product" data-producto="Jeans Holgados">
+          <div class="crop jeans"><img src="/assets/referencia-original.png" alt="Jeans azules de corte holgado"></div>
+          <div class="product-body">
+            <h3>Jeans Holgados</h3>
+            <p class="product-cut">Denim de corte amplio para el día a día.</p>
+            <p class="product-price" data-precio hidden></p>
+            <p class="product-meta" data-colores hidden></p>
+            <p class="product-meta" data-tallas hidden></p>
+            <button class="product-action" type="button" data-ask="¿Qué tallas tienen de los Jeans Holgados?">Consultar tallas</button>
+          </div>
+        </article>
+        <article class="product" data-producto="Hoodie Clásico">
+          <div class="crop hoodie"><img src="/assets/referencia-original.png" alt="Hoodie amarillo con capucha y la V de Volta"></div>
+          <div class="product-body">
+            <h3>Hoodie Clásico</h3>
+            <p class="product-cut">Con capucha y la V de Volta al frente.</p>
+            <p class="product-price" data-precio hidden></p>
+            <p class="product-meta" data-colores hidden></p>
+            <p class="product-meta" data-tallas hidden></p>
+            <button class="product-action" type="button" data-ask="¿Qué tallas tienen del Hoodie Clásico?">Consultar tallas</button>
+          </div>
+        </article>
       </div>
     </section>
-    <section class="statement" id="marca"><img src="/assets/simbolo-amarillo.svg" alt=""><p>ACTIVA<br>TU ESTILO.</p><a href="/brand.html">CONOCE LA IDENTIDAD ↗</a></section>
+
+    <section class="statement" aria-labelledby="marca-title">
+      <img src="/assets/simbolo-amarillo.svg" alt="">
+      <div class="statement-copy">
+        <h2 id="marca-title">Activa tu estilo.</h2>
+        <p>Ropa urbana para expresar tu estilo, con siluetas amplias y una identidad que se hace notar.</p>
+      </div>
+      <a class="statement-link" href="/sobre.html">Conoce Volta <span aria-hidden="true">↗</span></a>
+    </section>
+
+    <section class="help" id="ayuda" aria-labelledby="ayuda-title">
+      <div class="help-copy">
+        <h2 id="ayuda-title">¿Necesitas ayuda?</h2>
+        <p>Volt, nuestro asistente virtual, revisa el catálogo real antes de responderte. Puede ayudarte con tres cosas:</p>
+      </div>
+      <ul class="help-options">
+        <li><button type="button" data-ask="Quiero consultar si tienen mi talla"><strong>Consultar tallas</strong><span>Revisa existencias por modelo, color y talla.</span></button></li>
+        <li><button type="button" data-ask="Quiero saber dónde va mi pedido"><strong>Seguir tu pedido</strong><span>Con tu número de pedido, por ejemplo PED-441.</span></button></li>
+        <li><button type="button" data-ask="Quiero hacer una devolución"><strong>Revisar una devolución</strong><span>Pedidos entregados, dentro de 30 días.</span></button></li>
+      </ul>
+    </section>
   </main>
-  <footer><img class="logo" src="/assets/logo-negro.svg" alt="VOLTA"><p>Viste tu energía.</p><a href="#coleccion">Novedades</a></footer>
+
+  <footer class="footer">
+    <div class="footer-brand">
+      <img class="logo" src="/assets/logo-negro.svg" alt="VOLTA">
+      <p>Viste tu energía.</p>
+    </div>
+    <nav class="footer-group" aria-labelledby="footer-explorar"><h2 id="footer-explorar">Explorar</h2><a href="#coleccion">Colección</a></nav>
+    <nav class="footer-group" aria-labelledby="footer-ayuda"><h2 id="footer-ayuda">Ayuda</h2><a href="#ayuda">Hablar con Volt</a><p>Devoluciones dentro de 30 días tras la entrega.</p></nav>
+    <nav class="footer-group" aria-labelledby="footer-volta"><h2 id="footer-volta">Volta</h2><a href="/sobre.html">Sobre Volta</a></nav>
+  </footer>
 
   <button id="chat-launcher" class="chat-launcher" type="button" aria-controls="chat-dialog" aria-expanded="false">
-    <img src="/assets/simbolo-amarillo.svg" alt=""><span>HABLAR CON VOLT</span>
+    <img src="/assets/simbolo-amarillo.svg" alt=""><span>Hablar con Volt</span>
   </button>
   <aside id="chat-dialog" class="chat-dialog" role="dialog" aria-modal="false" aria-labelledby="chat-title" hidden>
     <header class="chat-header">
-      <div class="chat-assistant"><img class="chat-avatar" src="/assets/simbolo-amarillo.svg" alt=""><div><p>ASISTENTE VOLTA</p><h2 id="chat-title">Volt <span aria-label="en línea"></span></h2></div></div>
+      <div class="chat-assistant"><span class="chat-avatar"><img src="/assets/simbolo-amarillo.svg" alt=""></span><div><h2 id="chat-title">Volt</h2><p>Asistente virtual</p></div></div>
       <button id="chat-close" class="chat-close" type="button" aria-label="Cerrar chat">×</button>
     </header>
-    <p class="chat-caption">STOCK · PEDIDOS · DEVOLUCIONES</p>
+    <p class="chat-caption">Tallas · Pedidos · Devoluciones</p>
     <section id="conversation" class="conversation" aria-live="polite" aria-label="Conversación">
       <div id="messages" class="messages"></div>
     </section>
     <form id="chat-form" class="chat-composer">
       <label class="sr-only" for="message-input">Escribe tu mensaje</label>
       <input id="message-input" name="message" type="text" maxlength="1000" autocomplete="off" placeholder="Escribe tu mensaje…" required>
-      <button id="send-button" class="chat-send" type="submit" aria-label="Enviar mensaje">ENVIAR ↗</button>
-      <button id="new-conversation" class="chat-new" type="button" hidden>NUEVA CONVERSACIÓN ↗</button>
+      <button id="send-button" class="chat-send" type="submit">Enviar</button>
+      <button id="new-conversation" class="chat-new" type="button" hidden>Nueva conversación</button>
     </form>
   </aside>
 </body>

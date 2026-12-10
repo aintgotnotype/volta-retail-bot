@@ -14,7 +14,9 @@ RetailBot es el asistente de Volta, una tienda de ropa urbana. Revisa el stock d
    .\mvnw.cmd spring-boot:run
    ```
 
-3. Abre <http://localhost:8080>. La portada usa el kit visual de Volta y el botón amarillo de la esquina abre el chat de Volt.
+3. Abre <http://localhost:8080>. La portada usa el kit visual de Volta y el botón «Hablar con Volt» de la esquina abre el chat. Los botones «Consultar tallas» de cada prenda y los de la sección Ayuda abren el chat con la pregunta ya escrita. La página <http://localhost:8080/sobre.html> presenta la marca.
+
+Las tarjetas de producto toman precio, colores y tallas con existencia de `GET /api/catalogo`. Ese endpoint resume `catalogo.json`, así que la portada y el bot muestran los mismos datos.
 
 La página muestra un saludo local al cargar. La primera llamada al modelo ocurre cuando el cliente envía un mensaje.
 
@@ -82,7 +84,7 @@ ChatController ──► RetailBotService ──► IntentClassifier
 | R1 · Integración con Spring AI | `src/main/java/com/example/endpoint/config/`, `src/main/java/com/example/endpoint/service/IntentClassifier.java`, `src/main/java/com/example/endpoint/service/Extractor.java` |
 | R2 · Prompts y clasificación | `src/main/resources/prompts/*.st`, `src/main/java/com/example/endpoint/model/Intencion.java`, `src/main/java/com/example/endpoint/model/ClasificacionIntencion.java` |
 | R3 · Reglas de negocio | `src/main/java/com/example/endpoint/service/StockService.java`, `src/main/java/com/example/endpoint/service/DevolucionService.java`, `src/main/java/com/example/endpoint/repository/`, `src/main/java/com/example/endpoint/state/`, `src/main/resources/data/*.json` |
-| R4 · Respuesta en streaming | `src/main/java/com/example/endpoint/controller/ChatController.java`, `src/main/java/com/example/endpoint/service/RetailBotService.java`, `src/main/resources/static/app.js` y el panel flotante de chat |
+| R4 · Respuesta en streaming | `src/main/java/com/example/endpoint/controller/ChatController.java`, `src/main/java/com/example/endpoint/controller/CatalogoController.java`, `src/main/java/com/example/endpoint/service/RetailBotService.java`, `src/main/resources/static/app.js` y el panel flotante de chat |
 | R5 · Pruebas y documentación | `src/test/java/`, este `README.md` |
 
 ## Pruebas
