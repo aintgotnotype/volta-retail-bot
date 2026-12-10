@@ -57,7 +57,7 @@ class DevolucionRepositoryTest {
         DevolucionRepository repository = new DevolucionRepository(archivo, true, mapper);
 
         assertTrue(repository.porPedido("PED-440").isEmpty());
-        assertEquals("[]", Files.readString(archivo));
+        assertEquals("[]", Files.readString(archivo).replaceAll("\\s", ""));
     }
 
     @Test

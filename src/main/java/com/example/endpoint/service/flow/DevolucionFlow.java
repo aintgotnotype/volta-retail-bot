@@ -1,5 +1,7 @@
 package com.example.endpoint.service.flow;
 
+import com.example.endpoint.model.Devolucion;
+import com.example.endpoint.model.Pedido;
 import com.example.endpoint.model.ResultadoDevolucion;
 import com.example.endpoint.model.SolicitudDevolucion;
 import com.example.endpoint.service.CardDevolucion;
@@ -36,7 +38,8 @@ public class DevolucionFlow {
         }
         if (numero == null || numero.isBlank()) {
             estados.set(conversationId, new Pendiente.EsperandoPedidoDevolucion());
-            return new Respuesta("devolucion", Map.of("caso", "solicitar_numero"), null, false);
+            return new Respuesta("devolucion", Map.of(
+                    "caso", "solicitar_numero", "tipo", "SOLICITAR_NUMERO", "datos", "(sin datos)"), null, false);
         }
 
         ResultadoDevolucion resultado = devolucionService.evaluar(numero, motivo);
@@ -55,6 +58,42 @@ public class DevolucionFlow {
                         registrada.devolucion().motivo(),
                         registrada.pasos())
                 : null;
-        return new Respuesta("devolucion", Map.of("caso", resultado), card, false);
+        return new Respuesta("devolucion", Map.of(
+                "caso", resultado, "tipo", tipo(resultado), "datos", datos(resultado)), card, false);
+    }
+
+    /** Etiqueta explícita del caso para devolucion.st: la decide Java, no el modelo. */
+    static String tipo(ResultadoDevolucion resultado) {
+        return switch (resultado) {
+            case ResultadoDevolucion.PedidoNoEncontrado r -> "PEDIDO_NO_ENCONTRADO";
+            case ResultadoDevolucion.NoEntregado r -> "NO_ENTREGADO";
+            case ResultadoDevolucion.PlazoVencido r -> "PLAZO_VENCIDO";
+            case ResultadoDevolucion.YaRegistrada r -> "YA_REGISTRADA";
+            case ResultadoDevolucion.AplicaFaltaMotivo r -> "APLICA_FALTA_MOTIVO";
+            case ResultadoDevolucion.Registrada r -> "REGISTRADA";
+        };
+    }
+
+    /** Datos reales del caso en líneas "clave: valor", para que el modelo no tenga que interpretar objetos Java. */
+    static String datos(ResultadoDevolucion resultado) {
+        return switch (resultado) {
+            case ResultadoDevolucion.PedidoNoEncontrado r -> "pedido: " + r.numero();
+            case ResultadoDevolucion.NoEntregado r -> pedido(r.pedido());
+            case ResultadoDevolucion.PlazoVencido r -> pedido(r.pedido()) + "\nplazo máximo: 30 días";
+            case ResultadoDevolucion.AplicaFaltaMotivo r -> pedido(r.pedido()) + "\nplazo máximo: 30 días";
+            case ResultadoDevolucion.YaRegistrada r -> devolucion(r.devolucion());
+            case ResultadoDevolucion.Registrada r -> devolucion(r.devolucion())
+                    + "\npasos: " + String.join("; ", r.pasos());
+        };
+    }
+
+    private static String pedido(Pedido p) {
+        return "pedido: " + p.numero() + "\nproducto: " + p.producto() + "\nestado: " + p.estado()
+                + "\ndías transcurridos: " + p.diasTranscurridos();
+    }
+
+    private static String devolucion(Devolucion d) {
+        return "folio: " + d.folio() + "\npedido: " + d.numeroPedido() + "\nproducto: " + d.producto()
+                + "\nmotivo: " + d.motivo();
     }
 }

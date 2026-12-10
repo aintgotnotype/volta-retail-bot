@@ -122,6 +122,31 @@ class RetailBotServiceTest {
     }
 
     @Test
+    void plazoVencidoSinMotivoNoPideMotivo() {
+        when(classifier.clasificar("c-1", "quiero devolver el PED-443")).thenReturn(Intencion.DEVOLUCION);
+        when(extractor.pedido("c-1", "quiero devolver el PED-443"))
+                .thenReturn(new SolicitudDevolucion("PED-443", null));
+
+        Respuesta respuesta = service.preparar("c-1", "quiero devolver el PED-443");
+
+        assertEquals("PLAZO_VENCIDO", respuesta.vars().get("tipo"));
+        org.junit.jupiter.api.Assertions.assertTrue(
+                respuesta.vars().get("datos").toString().contains("días transcurridos: 45"));
+        assertInstanceOf(Pendiente.Ninguno.class, estados.get("c-1"));
+    }
+
+    @Test
+    void noEntregadoSinMotivoNoPideMotivo() {
+        when(classifier.clasificar("c-1", "devolver PED-442")).thenReturn(Intencion.DEVOLUCION);
+        when(extractor.pedido("c-1", "devolver PED-442")).thenReturn(new SolicitudDevolucion("PED-442", null));
+
+        Respuesta respuesta = service.preparar("c-1", "devolver PED-442");
+
+        assertEquals("NO_ENTREGADO", respuesta.vars().get("tipo"));
+        assertInstanceOf(Pendiente.Ninguno.class, estados.get("c-1"));
+    }
+
+    @Test
     void cambioDeTemaCancelaPendiente() {
         estados.set("c-1", new Pendiente.EsperandoMotivo("PED-441"));
         when(classifier.clasificar("c-1", "¿Hay jogger?" )).thenReturn(Intencion.STOCK);

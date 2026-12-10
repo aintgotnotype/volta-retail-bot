@@ -23,7 +23,10 @@ public class DevolucionRepository {
 
     public DevolucionRepository(Path archivo, boolean reiniciar, ObjectMapper objectMapper) {
         this.archivo = archivo.toAbsolutePath().normalize();
-        this.objectMapper = objectMapper.findAndRegisterModules();
+        // Copia propia: fechas legibles (ISO-8601) en devoluciones.json y JSON indentado para revisarlo en la demo.
+        this.objectMapper = objectMapper.copy().findAndRegisterModules()
+                .disable(com.fasterxml.jackson.databind.SerializationFeature.WRITE_DATES_AS_TIMESTAMPS)
+                .enable(com.fasterxml.jackson.databind.SerializationFeature.INDENT_OUTPUT);
         try {
             Path padre = this.archivo.getParent();
             if (padre != null) {
