@@ -130,12 +130,12 @@ Volta es una tienda inventada, así que estos datos son de ejemplo. Son coherent
 | 15 | inventario | ¿Cuándo llegan las tallas agotadas? | Reponemos inventario cada 2 a 4 semanas. Pregúntale a Volt por el modelo que te interesa para ver lo disponible hoy. |
 | 16 | pedidos | ¿Pueden apartarme una prenda? | Por ahora no apartamos prendas; la existencia se confirma al momento de la compra. |
 | 17 | facturación | ¿Puedo pedir factura? | Sí, desde el enlace de tu correo de confirmación, dentro del mismo mes de tu compra. |
-| 18 | contacto | ¿Cómo hablo con una persona? | Escríbenos a volta_mx@gmail.com; respondemos en menos de 24 horas hábiles. |
+| 18 | contacto | ¿Cómo hablo con una persona? | Escríbenos a hola@volta.example; respondemos en menos de 24 horas hábiles. |
 
 Notas:
 - El #9 coincide con la regla de 30 días y con los «5 días para enviar el paquete» del ejemplo del PDF.
 - El #16 coincide con la regla del bot de no ofrecer apartados.
-- Ciudad (Culiacán), pago en OXXO y correo de contacto: ajustes del usuario sobre la propuesta.
+- Ciudad (Culiacán) y pago en OXXO: ajustes del usuario. El correo usa el dominio reservado `.example` (decisión del usuario) para que no apunte a nadie real.
 
 ## 7. Lo que queda a quien construya
 

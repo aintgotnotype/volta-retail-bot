@@ -16,7 +16,7 @@
 - Cero prompts en Java: todo texto para el modelo va en `src/main/resources/prompts/*.st`.
 - Embeddings: `text-embedding-3-small`, `dimensions=1536`, `distance-type=COSINE_DISTANCE`, `initialize-schema=true`.
 - Búsqueda: `retailbot.rag.top-k=3`, `retailbot.rag.umbral=0.5`.
-- FAQ: exactamente las 18 entradas de la sección 6 del spec, textos tal cual (Culiacán, OXXO, `volta_mx@gmail.com`).
+- FAQ: exactamente las 18 entradas de la sección 6 del spec, textos tal cual (Culiacán, OXXO, `hola@volta.example`).
 - La memoria de conversación guarda el mensaje original del cliente, nunca el aumentado con el FAQ.
 - `.\mvnw.cmd test` corre sin Docker ni OpenAI.
 - Nunca leer, imprimir ni commitear `.env`.
