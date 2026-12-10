@@ -194,6 +194,23 @@ h1 { margin: 0 0 var(--s4); font-family: var(--display); font-size: clamp(44px, 
 .typing span:nth-child(2) { animation-delay: .15s; }
 .typing span:nth-child(3) { animation-delay: .3s; }
 @keyframes chat-pulse { 0%, 70%, 100% { opacity: .25; transform: translateY(0); } 35% { opacity: 1; transform: translateY(-3px); } }
+/* Volt animado: el rayo chispea mientras responde y da un destello de vez en cuando en el botón. */
+.chat-avatar img, .message-avatar img, .chat-launcher img { transform-origin: 50% 55%; }
+.is-zapping img { animation: volt-zap .9s infinite ease-in-out; }
+.chat-launcher img { animation: volt-idle 4.5s infinite ease-in-out; }
+@keyframes volt-zap {
+  0%, 100% { transform: rotate(0) scale(1); opacity: 1; filter: drop-shadow(0 0 1px #ffe00066); }
+  12% { transform: rotate(-9deg) scale(1.14); filter: drop-shadow(0 0 7px #ffe000); }
+  22% { opacity: .45; }
+  30% { transform: rotate(7deg) scale(1.06); opacity: 1; filter: drop-shadow(0 0 11px #ffe000); }
+  48% { transform: rotate(0) scale(1); filter: drop-shadow(0 0 4px #ffe000aa); }
+}
+@keyframes volt-idle {
+  0%, 84%, 100% { transform: none; opacity: 1; filter: none; }
+  88% { transform: scale(1.18) rotate(-8deg); filter: drop-shadow(0 0 8px #ffe000); }
+  91% { opacity: .5; }
+  94% { transform: scale(1.06) rotate(5deg); opacity: 1; filter: drop-shadow(0 0 4px #ffe000); }
+}
 
 /* Tarjeta de devolución: estado y folio primero, luego datos y pasos. */
 .result-card { margin: 0 0 0 36px; padding: var(--s4); border: 2px solid var(--black); border-top: 6px solid var(--yellow); background: var(--white); }
@@ -224,5 +241,5 @@ h1 { margin: 0 0 var(--s4); font-family: var(--display); font-size: clamp(44px, 
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .typing span { animation: none; }
+  .typing span, .is-zapping img, .chat-launcher img { animation: none; }
 }

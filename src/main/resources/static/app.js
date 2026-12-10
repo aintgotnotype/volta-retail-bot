@@ -73,7 +73,54 @@
     indicator.setAttribute("aria-label", "escribiendo");
     for (let index = 0; index < 3; index += 1) indicator.append(document.createElement("span"));
     message.bubble.append(indicator);
+    setZap(message.row, true);
     return message;
+  }
+
+  // El rayo de Volt se "electrifica" mientras responde.
+  const headerAvatar = document.querySelector(".chat-avatar");
+  function setZap(row, on) {
+    row?.querySelector(".message-avatar")?.classList.toggle("is-zapping", on);
+    headerAvatar?.classList.toggle("is-zapping", on);
+  }
+
+  // Máquina de escribir: el modelo manda tokens muy rápido; aquí se muestran a ritmo de lectura.
+  const MS_POR_TICK = 30;
+  function createTypewriter(bubble) {
+    const queue = [];
+    let timer = null;
+    let started = false;
+    let waiters = [];
+    const tick = () => {
+      if (!queue.length) {
+        clearInterval(timer);
+        timer = null;
+        waiters.forEach((resolve) => resolve());
+        waiters = [];
+        return;
+      }
+      if (!started) { bubble.textContent = ""; started = true; }
+      // Si se acumula mucho texto, acelera un poco para no quedarse muy atrás.
+      const step = 1 + Math.floor(queue.length / 150);
+      bubble.textContent += queue.splice(0, step).join("");
+      scrollToBottom();
+    };
+    return {
+      push(text) {
+        queue.push(...Array.from(text));
+        if (!timer) timer = setInterval(tick, MS_POR_TICK);
+      },
+      idle() {
+        return timer ? new Promise((resolve) => waiters.push(resolve)) : Promise.resolve();
+      },
+      stop() {
+        clearInterval(timer);
+        timer = null;
+        queue.length = 0;
+        waiters.forEach((resolve) => resolve());
+        waiters = [];
+      }
+    };
   }
 
   function addCard(card) {
@@ -143,21 +190,20 @@
     const decoder = new TextDecoder();
     let buffer = "";
     let closed = false;
+    let card = null;
+    const writer = createTypewriter(assistant.bubble);
     const handleBlock = (block) => {
       if (!block.trim()) return;
       const { eventName, data } = parseEvent(block);
       if (eventName === "token") {
-        try {
-          assistant.bubble.textContent += JSON.parse(data);
-        } catch {
-          assistant.bubble.textContent += "";
-        }
-        scrollToBottom();
+        try { writer.push(JSON.parse(data)); } catch { /* Token ilegible: se omite. */ }
       } else if (eventName === "card") {
-        try { addCard(JSON.parse(data)); } catch { /* El texto del chat sigue disponible. */ }
+        try { card = JSON.parse(data); } catch { /* El texto del chat sigue disponible. */ }
       } else if (eventName === "fin") {
         closed = true;
       } else if (eventName === "error") {
+        writer.stop();
+        setZap(assistant.row, false);
         assistant.row.remove();
         addMessage("bot error", data || "No pude completar la respuesta. Intenta de nuevo.");
         closed = false;
@@ -174,7 +220,11 @@
     }
     buffer += decoder.decode();
     if (buffer.trim()) handleBlock(buffer);
+    // La tarjeta y el cierre esperan a que termine de escribirse el texto.
+    await writer.idle();
     assistant.bubble.querySelector(".typing")?.remove();
+    setZap(assistant.row, false);
+    if (card) addCard(card);
     return closed;
   }
 
@@ -203,6 +253,7 @@
         input.focus();
       }
     } catch (error) {
+      setZap(assistant.row, false);
       assistant.row.remove();
       addMessage("bot error", "No pude conectar. Inténtalo de nuevo.");
       setBusy(false);
